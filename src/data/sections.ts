@@ -11,8 +11,14 @@ export interface Section {
 }
 
 export const sections: Section[] = [
-  { key: "agenda", title: "Agenda", ink: "blue", drawing: "calendar", short: "Arrête d’y penser." },
-  { key: "plants", title: "Plantes", ink: "green", drawing: "monstera", short: "L’arrosage, au bon moment." },
+  {
+    key: "agenda", title: "Agenda", ink: "blue", drawing: "calendar", short: "Arrête d’y penser.",
+    page: "/agenda/"
+  },
+  {
+    key: "plants", title: "Plantes", ink: "green", drawing: "monstera", short: "L’arrosage, au bon moment.",
+    page: "/plantes/"
+  },
   { key: "house", title: "Maison", ink: "lilac", drawing: "house", short: "Tout le monde participe." },
   { key: "shopping", title: "Courses", ink: "pink", drawing: "cart", short: "À jour chez tous." },
   { key: "equipment", title: "Équipements", ink: "sky", drawing: "wrench", short: "Le mode d’emploi de chacun." },

@@ -1,0 +1,179 @@
+---
+import Base from "../layouts/Base.astro"
+import Journey from "../components/Journey.astro"
+import MoreSections from "../components/MoreSections.astro"
+import SheetHero from "../components/SheetHero.astro"
+
+// Every sentence and every screen follows the app (the task form, Notifications::SendDigest and SendReminder, the
+// agenda views, ADR 0012, 0017 and 0021): read them again against the code before changing them.
+const description = "La poubelle une semaine sur deux, le filtre de la piscine, l’arrosage : une fois notée, " +
+  "la tâche revient au bon moment, avec un rappel sur le téléphone de chacun."
+---
+<Base title="Agenda : les tâches de la maison, rappelées au bon moment | Easy Home" description={description}>
+  <SheetHero section="agenda">
+    <Fragment slot="title">Arrête d’y penser.</Fragment>
+    La poubelle jaune une semaine sur deux, le filtre de la piscine, l’arrosage&nbsp;: note-le une fois, l’app te le
+    rappelle le jour venu. Et quand quelqu’un l’a fait, les autres le savent.
+  </SheetHero>
+
+  <Journey id="j1" step="1. Noter" title="Une fois, et c’est tout." screen="j-task">
+    <p>
+      Une tâche, c’est un nom et un rythme. «&nbsp;Certains jours&nbsp;» pour les dates fixes, comme la poubelle un
+      mardi sur deux&nbsp;; «&nbsp;Régulièrement&nbsp;» pour ce qui se compte depuis la dernière fois, comme détartrer
+      la bouilloire. Avant d’enregistrer, l’app te montre les prochaines fois.
+    </p>
+    <ol role="list">
+      <li>Nomme la tâche.</li>
+      <li>Choisis quand&nbsp;: les prochaines dates s’affichent.</li>
+      <li>Ajoute un rappel, et coche «&nbsp;À ne pas rater&nbsp;» si ça ne peut pas attendre.</li>
+    </ol>
+    <Fragment slot="screen">
+      <div class="bar">Ajouter une tâche</div>
+      <div class="card">
+        <div class="field"><small>Nom</small><span class="typed">Sortir la poubelle jaune</span></div>
+        <div class="field">
+          <small>Quand&nbsp;?</small>
+          <span class="kinds">
+            <span>Une fois</span><span>Régulièrement</span>
+            <span class="stack press-2">
+              <span class="out-2">Certains jours</span><span class="in-2 on">Certains jours</span>
+            </span>
+            <span>Quand il le faut</span>
+          </span>
+        </div>
+        <div class="field in-3"><small>Tous les</small>2 semaines, le mardi</div>
+        <p class="preview in-4">Prochaines fois&nbsp;: mar. 22 déc., mar. 5 janv., mar. 19 janv.</p>
+        <div class="field in-5"><small>Rappel le jour même</small>19:00</div>
+        <div class="field check"><span class="box"><i class="tick-6">✓</i></span>À ne pas rater</div>
+      </div>
+      <div class="actions"><span class="chip press-7">Ajouter la tâche</span></div>
+      <p class="toast in-8">Tâche «&nbsp;Sortir la poubelle jaune&nbsp;» ajoutée.</p>
+    </Fragment>
+  </Journey>
+
+  <div class="journey-band" style="--band: #1d3bd1">
+    <Journey id="j2" step="2. Être prévenu" title="Le bon moment, sur ton téléphone." screen="j-remind" flip>
+      <p>
+        Le matin, un seul résumé de la journée, et rien les jours sans tâche. Puis le rappel, à l’heure que tu as
+        choisie, avec «&nbsp;Fait&nbsp;» dans la notification&nbsp;: sur les téléphones des autres, il disparaît. Une
+        tâche à ne pas rater est relancée deux fois au plus, jamais après 22&nbsp;h.
+      </p>
+      <ol role="list">
+        <li>8&nbsp;h&nbsp;: le résumé du jour (l’heure se règle).</li>
+        <li>19&nbsp;h&nbsp;: le rappel de la poubelle.</li>
+        <li>«&nbsp;Fait&nbsp;», sans ouvrir l’app.</li>
+      </ol>
+      <Fragment slot="screen">
+        <div class="clock stack"><span class="out-3">8:00</span><span class="in-3">19:00</span></div>
+        <div class="date">Mardi 22 décembre</div>
+        <div class="notif out-3">
+          <small>Easy Home</small>
+          <strong>3 tâches aujourd’hui</strong>
+          <p>Sortir la poubelle jaune, arroser 2 plantes</p>
+        </div>
+        <div class="out-7">
+          <div class="notif in-3">
+            <small>Easy Home</small>
+            <strong>Sortir la poubelle jaune</strong>
+            <span class="chip press-5 stack"><span class="out-6">Fait</span><span class="in-6">Envoi…</span></span>
+          </div>
+        </div>
+        <p class="gone in-8">Sur les autres téléphones, le rappel disparaît aussi.</p>
+      </Fragment>
+    </Journey>
+  </div>
+
+  <Journey id="j3" step="3. Voir" title="Toute la maison, d’un coup d’œil." screen="j-week">
+    <p>
+      La semaine ou le mois, au même endroit&nbsp;: les plantes, les équipements et les tâches de la maison, chacun sa
+      couleur. Ce qui se compte depuis la dernière fois est «&nbsp;Prévu si fait à temps&nbsp;». Et ce qui ne peut pas
+      se faire aujourd’hui se reporte à demain, d’un geste.
+    </p>
+    <ol role="list">
+      <li>Ouvre la semaine, touche un jour.</li>
+      <li>Coche ce qui est fait.</li>
+      <li>Reporte à demain ce qui attendra.</li>
+    </ol>
+    <Fragment slot="screen">
+      <div class="bar">Agenda<span class="views"><span class="on">Semaine</span><span>Mois</span></span></div>
+      <div class="week">
+        <p class="day press-2">
+          <b>Ven. 18</b><span data-of="plants">Arroser 2</span>
+          <span data-of="equipment" class="out-7">Filtre</span>
+        </p>
+        <p class="day">
+          <b>Sam. 19</b><span data-of="house" class="probable">Bouilloire</span>
+          <span data-of="equipment" class="in-7">Filtre</span>
+        </p>
+        <p class="day"><b>Dim. 20</b></p>
+        <p class="day"><b>Lun. 21</b></p>
+        <p class="day"><b>Mar. 22</b><span data-of="house" class="critical">Poubelle jaune</span></p>
+      </div>
+      <div class="drawer in-3">
+        <h4>Aujourd’hui · À faire</h4>
+        <p class="task" data-of="plants"><span class="box"><i class="tick-4">✓</i></span>Arroser · 2 plantes</p>
+        <p class="task out-7" data-of="equipment">
+          <span class="box"></span>Nettoyer le filtre<small>Piscine</small>
+          <span class="chip small press-6">Reporter</span>
+        </p>
+      </div>
+      <p class="toast in-8">Reporté à demain&nbsp;: Nettoyer le filtre (Piscine).</p>
+    </Fragment>
+  </Journey>
+
+  <section class="band wrap faq" id="questions" aria-labelledby="faq-titre">
+    <h2 id="faq-titre">Questions sur l’Agenda.</h2>
+    <details>
+      <summary>La poubelle une semaine sur deux, ça marche&nbsp;?</summary>
+      <div>
+        <p>
+          Oui&nbsp;: «&nbsp;Certains jours&nbsp;», toutes les 2 semaines, le mardi. Ce sont des dates fixes&nbsp;: même
+          sortie en retard, la suivante ne bouge pas.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Et ce qui ne revient pas à date fixe&nbsp;?</summary>
+      <div>
+        <p>
+          «&nbsp;Régulièrement&nbsp;» compte à partir de la dernière fois où c’est fait, comme l’arrosage. «&nbsp;Quand
+          il le faut&nbsp;» n’a pas de date&nbsp;: tu notes quand tu le fais.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Les rappels arrivent sur quoi&nbsp;?</summary>
+      <div>
+        <p>Sur l’app Android&nbsp;: le résumé du matin et les rappels des tâches.</p>
+        <p><span class="todo">iPhone et notifications dans le navigateur&nbsp;: à décider</span></p>
+      </div>
+    </details>
+    <details>
+      <summary>Qui reçoit les rappels&nbsp;?</summary>
+      <div>
+        <p>
+          Les membres qui suivent le foyer, et les invités à qui tu confies des tâches, pendant leur séjour. Un invité
+          en lecture seule ne reçoit rien.
+        </p>
+        <p>Chacun règle l’heure de son résumé, ou le limite aux tâches à ne pas rater.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Et si personne ne le fait&nbsp;?</summary>
+      <div>
+        <p>
+          Une tâche à ne pas rater est en rouge en tête de liste, relancée deux fois au plus (jamais après 22&nbsp;h),
+          puis notée manquée dès le lendemain. Le journal garde ce qui est fait et ce qui ne l’est pas.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Je fais partie de plusieurs foyers&nbsp;?</summary>
+      <div>
+        <p>Un seul résumé le matin, une phrase par foyer, et chaque rappel dit de quel foyer il vient.</p>
+      </div>
+    </details>
+  </section>
+
+  <MoreSections current="agenda" />
+</Base>

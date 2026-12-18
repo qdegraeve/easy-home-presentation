@@ -17,10 +17,12 @@ affiches) font foi. Les lire avant de changer la structure ou le ton du site.
 - **Le moins de JavaScript possible** : le mouvement est en CSS, et la page reste complète et fixe sans lui ou avec
   `prefers-reduced-motion`. Tout ce qui boucle a un bouton Pause.
 - **Une page n'est liée que si elle existe** : la CI vérifie les liens et les ancres.
-- **Ajouter une page de section** : `src/pages/<nom>.astro` sur le modèle de `cuisine.astro` (`SheetHero`, deux
-  ou trois `Journey`, les questions, `MoreSections`), puis son adresse dans `page` de `src/data/sections.ts` : son
-  affiche du mur devient un lien, et la transition entre les deux marche d'elle-même. Le lien de la barre
-  d'en-tête sur ordinateur (`Header.astro`) s'ajoute à la main.
+- **Ajouter une page de section** : `src/pages/<nom>.astro` sur le modèle de `agenda.astro` (`SheetHero`, trois
+  `Journey`, les questions, `MoreSections`), puis son adresse dans `page` de `src/data/sections.ts` : son affiche du
+  mur devient un lien, le menu la liste, et la transition entre les deux marche d'elle-même.
+- **Écrans des parcours** : ils se composent avec les classes `in-N`, `out-N`, `press-N` et `tick-N` (N de 1 à 10,
+  le moment de la boucle de 12 s, `vitrine.css`) ; `stack` superpose deux états. Sans mouvement, l'écran montre sa
+  fin : il doit se suffire à lui-même. Une même balise ne porte qu'une de ces classes (une seule animation).
 - Style : 2 espaces, 120 caractères au plus par ligne, pas de ligne vide en fin de fichier.
 - Dépendances : la version la plus récente datant d'au moins deux semaines, figée dans `package.json`.
 
