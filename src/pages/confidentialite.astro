@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro"
+
+// Says what the site and its waiting list do with personal data (worker/index.js, ADR 0034). The owner reads it again
+// before the launch; the yellow notes are theirs to fill in.
+---
+<Base
+  title="Confidentialité : Easy Home"
+  description="Ce que le site fait de ton adresse e-mail, et rien d’autre."
+  signup={false}
+>
+  <article class="band wrap legal" aria-labelledby="titre">
+    <h1 id="titre">Confidentialité.</h1>
+    <p class="lead">Le site ne dépose aucun cookie et ne mesure pas son audience. La seule chose qu’il garde, c’est ton
+      adresse e-mail, si tu la laisses.</p>
+
+    <h2>Ce qu’on garde</h2>
+    <p>Ton adresse e-mail, et le fait que tu as accepté d’être prévenu. Rien d’autre&nbsp;: ni nom, ni téléphone.</p>
+
+    <h2>Pourquoi</h2>
+    <p>Pour t’envoyer deux e-mails&nbsp;: le premier pour que tu confirmes ton adresse, le second le jour de
+      l’ouverture d’Easy Home. C’est ton accord qui le permet, et tu peux le retirer à tout moment.</p>
+
+    <h2>Qui la voit</h2>
+    <p><strong>Brevo</strong> envoie les e-mails et garde la liste, avec des données hébergées dans l’Union
+      européenne. Une adresse non confirmée n’entre pas dans la liste.</p>
+    <p><strong>Cloudflare</strong> héberge le site. Pour te servir les pages et protéger le formulaire, il voit
+      l’adresse IP de ta connexion&nbsp;; le site s’en sert seulement pour compter les essais d’inscription, pendant
+      une minute, et ne la garde pas.</p>
+    <p>Personne d’autre, et ton adresse n’est ni vendue, ni prêtée.</p>
+
+    <h2>Combien de temps</h2>
+    <p>Jusqu’à l’e-mail d’ouverture. La liste est supprimée ensuite.</p>
+
+    <h2>Tes droits</h2>
+    <p>Tu peux voir, corriger ou faire effacer ton adresse, et retirer ton accord&nbsp;: il suffit d’écrire à
+      <span class="todo">adresse de contact à compléter</span>. Si la réponse ne te convient pas, tu peux t’adresser
+      à la CNIL.</p>
+
+    <p class="updated">Mise à jour&nbsp;: <span class="todo">date de mise en ligne</span></p>
+  </article>
+</Base>

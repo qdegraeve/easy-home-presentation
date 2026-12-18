@@ -1,0 +1,17 @@
+---
+import Drawing from "./Drawing.astro"
+
+// A short page that answers something: the waiting list sent without JavaScript, its confirmation, a lost page.
+interface Props {
+  ink: string
+  drawing: string
+}
+
+const { ink, drawing } = Astro.props
+---
+<section class="poster sheet-hero notice" data-ink={ink} aria-labelledby="titre">
+  <Drawing name={drawing} />
+  <h1 id="titre"><slot name="title" /></h1>
+  <p class="lead"><slot /></p>
+  <p class="lead"><a href="/">Retour au mur</a></p>
+</section>

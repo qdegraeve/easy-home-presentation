@@ -1,0 +1,11 @@
+---
+import Base from "../../layouts/Base.astro"
+import Notice from "../../components/Notice.astro"
+---
+<Base title="Inscription impossible : Easy Home" description="L’inscription n’a pas marché." signup={false}>
+  <Notice ink="orange" drawing="note">
+    <Fragment slot="title">Ça n’a pas marché.</Fragment>
+    Vérifie ton adresse et coche la case, ou réessaie dans quelques minutes&nbsp;:
+    <a href="/#inscription">la liste d’attente</a>.
+  </Notice>
+</Base>

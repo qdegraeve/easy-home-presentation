@@ -1,9 +1,10 @@
 ---
 import Base from "../layouts/Base.astro"
+import Notice from "../components/Notice.astro"
 ---
-<Base title="Page introuvable : Easy Home" description="Cette page n’existe pas, ou plus.">
-  <section class="band wrap" aria-labelledby="introuvable">
-    <h1 id="introuvable">Cette page n’existe pas, ou&nbsp;plus.</h1>
-    <p class="lead"><a href="/">Retour au mur</a></p>
-  </section>
+<Base title="Page introuvable : Easy Home" description="Cette page n’existe pas, ou plus." signup={false}>
+  <Notice ink="lilac" drawing="house">
+    <Fragment slot="title">Cette page n’existe pas, ou&nbsp;plus.</Fragment>
+    Tout le reste est sur le mur.
+  </Notice>
 </Base>

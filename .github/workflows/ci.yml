@@ -1,6 +1,7 @@
 name: CI
 
-# Builds the site and checks its links on every PR. Cloudflare Workers Builds deploys `main` on its own.
+# Tests the Worker, builds the site, checks its links and the Cloudflare configuration on every PR. Cloudflare
+# Workers Builds deploys `main` on its own.
 
 on:
   pull_request:
@@ -31,13 +32,20 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Test the Worker
+        run: npm test
+
       - name: Build the site
         run: npm run build
 
+      - name: Check the Cloudflare configuration, without deploying
+        run: npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/worker"
+
+      # The waiting list's address is the Worker's (worker/index.js), not a file of the site.
       - name: Check the links between pages, anchors included
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
             --offline --include-fragments --index-files index.html --root-dir ${{ github.workspace }}/dist
-            --no-progress 'dist/**/*.html'
+            --exclude '/api/liste-attente$' --no-progress 'dist/**/*.html'
           fail: true

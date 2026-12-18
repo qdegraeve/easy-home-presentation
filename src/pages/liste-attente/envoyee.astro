@@ -1,0 +1,14 @@
+---
+import Base from "../../layouts/Base.astro"
+import Notice from "../../components/Notice.astro"
+---
+<Base
+  title="Presque inscrit : Easy Home"
+  description="Confirme ton adresse pour être prévenu de l’ouverture."
+  signup={false}
+>
+  <Notice ink="yellow" drawing="note">
+    <Fragment slot="title">Plus qu’un geste.</Fragment>
+    On vient de t’envoyer un e-mail&nbsp;: ouvre-le et confirme ton adresse. Sans ça, on ne pourra pas te prévenir.
+  </Notice>
+</Base>
