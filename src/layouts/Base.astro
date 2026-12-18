@@ -1,0 +1,41 @@
+---
+import "../styles/vitrine.css"
+import Header from "../components/Header.astro"
+import Signup from "../components/Signup.astro"
+
+interface Props {
+  title: string
+  description: string
+}
+
+const { title, description } = Astro.props
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Arriving by a view transition (vitrine.css): the wall is already there, it is not printed again.
+      addEventListener("pagereveal", (event) => {
+        if (event.viewTransition) document.documentElement.classList.add("vt")
+      })
+    </script>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+      <Signup />
+    </main>
+    <footer class="wrap foot">
+      <span>Easy Home</span>
+    </footer>
+    <script>
+      import "../scripts/motion.js"
+    </script>
+  </body>
+</html>

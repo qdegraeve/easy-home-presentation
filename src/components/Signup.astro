@@ -1,0 +1,22 @@
+---
+import Drawing from "./Drawing.astro"
+
+// The waiting list is wired up in its own PR (Brevo); until then the form sends nothing.
+---
+<section class="poster end" data-ink="pink" id="inscription" aria-labelledby="fin-titre">
+  <Drawing name="house" />
+  <div>
+    <h2 id="fin-titre">Vide-toi la&nbsp;tête.</h2>
+    <p>Easy Home ouvre bientôt. Laisse ton adresse, on te prévient le jour J, et c’est tout.</p>
+  </div>
+  <form action="#" data-not-wired>
+    <label for="email">Ton adresse e-mail</label>
+    <input id="email" type="email" name="email" autocomplete="email" placeholder="toi@example.com" required />
+    <button class="btn" type="submit">Être prévenu</button>
+    <label class="consent">
+      <input type="checkbox" name="consent" required />
+      J’accepte de recevoir un e-mail le jour de l’ouverture, et rien d’autre.
+    </label>
+    <small><span class="todo">Mention RGPD à écrire</span></small>
+  </form>
+</section>

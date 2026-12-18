@@ -1,0 +1,87 @@
+---
+import Drawing from "./Drawing.astro"
+
+// The app's wall, full width. The section posters become links as their pages arrive (`<a class="poster" href>`
+// with a `.go` arrow); until then they are plain articles.
+
+// The words of the title arrive one by one, each with its pink pass.
+const titleWords = ["Tout", "ce", "que", "sait", "ta\u00a0maison."]
+---
+<div class="wall demo">
+  <section class="poster p-hero" data-ink="yellow" style="--i: 0" aria-labelledby="titre">
+    <Drawing name="house" />
+    <button
+      class="btn pause wall-pause"
+      type="button"
+      aria-pressed="false"
+      aria-label="Mettre en pause les animations du mur"
+    >Pause</button>
+    <h1 id="titre">
+      {titleWords.map((word, index) => <Fragment><span class="w" style={`--w: ${index}`}>{word}</span>{" "}</Fragment>)}
+    </h1>
+    <p class="strap">Au même endroit, pour tout le&nbsp;monde.</p>
+    <div class="cta">
+      <a class="btn" href="#inscription">Être prévenu de l’ouverture</a>
+    </div>
+  </section>
+
+  <article class="poster p-agenda" data-ink="blue" style="--i: 1">
+    <h2>Agenda</h2>
+    <p class="say">Arrête d’y penser&nbsp;: elle te le rappelle au bon moment.</p>
+    <span class="number" aria-hidden="true">19&nbsp;h</span>
+    <span class="when" aria-hidden="true">Poubelle jaune, ce soir</span>
+    <span class="stamp live" aria-hidden="true">Fait</span>
+  </article>
+  <article class="poster p-plants" data-ink="green" style="--i: 2">
+    <Drawing name="monstera" />
+    <h2>Plantes</h2>
+    <p class="say swap"><span>2 plantes ont soif</span><span aria-hidden="true">Tout le monde a bu</span></p>
+  </article>
+  <article class="poster p-house" data-ink="lilac" style="--i: 3">
+    <Drawing name="house" />
+    <h2>Maison</h2>
+    <p class="say">Tout le monde participe.</p>
+  </article>
+  <article class="poster p-kitchen" data-ink="coral" style="--i: 6">
+    <Drawing name="pot" />
+    <h2>Cuisine</h2>
+    <p class="say">Les recettes qu’on refait vraiment.</p>
+    <p class="ideas" aria-hidden="true">
+      <span style="--n: 0">Idée&nbsp;: cari poulet</span>
+      <span style="--n: 1">Idée&nbsp;: tarte de mamie</span>
+      <span style="--n: 2">Idée&nbsp;: gratin</span>
+    </p>
+  </article>
+  <article class="poster p-equipment" data-ink="sky" style="--i: 5">
+    <Drawing name="wrench" />
+    <h2>Équipements</h2>
+    <p class="say">Le filtre, c’est où déjà&nbsp;? C’est noté.</p>
+  </article>
+  <article class="poster p-infos" data-ink="cream" style="--i: 7">
+    <Drawing name="note" />
+    <h2>Infos</h2>
+    <p class="say">Le wifi, le portail&nbsp;: masqués et chiffrés.</p>
+    <p class="secret swap" aria-hidden="true"><span>Wifi&nbsp;••••••</span><span>Wifi&nbsp;8412</span></p>
+  </article>
+  <article class="poster p-shopping" data-ink="pink" style="--i: 4">
+    <Drawing name="cart" />
+    <h2>Courses</h2>
+    <p class="say">Cochées au magasin, à jour chez tous.</p>
+    <ul aria-hidden="true">
+      <li style="--n: 0">Riz</li><li style="--n: 1">Œufs</li><li style="--n: 2">Chlore</li>
+      <li style="--n: 3">Terreau</li>
+    </ul>
+  </article>
+  <article class="poster p-addresses" data-ink="orange" style="--i: 8">
+    <Drawing name="book" />
+    <h2>Adresses</h2>
+    <p class="say">Le plombier, le médecin&nbsp;: un geste pour appeler.</p>
+  </article>
+  <article class="poster p-trust" data-ink="navy" style="--i: 9">
+    <Drawing name="sliders" />
+    <h2>Tes données</h2>
+    <p class="say">
+      Des invités qui ne voient que ce que tu leur ouvres, des codes chiffrés, et tu choisis ce que tu y mets.
+    </p>
+  </article>
+</div>

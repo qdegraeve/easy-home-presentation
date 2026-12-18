@@ -1,0 +1,93 @@
+---
+import Drawing from "./Drawing.astro"
+
+// An inverted Pandora's box: while the page scrolls, the house's papers fall into the phone and the app's wall prints
+// on its screen (vitrine.css, `.pandora`). Without scroll-driven animations: the sentences and the filled phone.
+const lines = [
+  "Quel jour passe la poubelle jaune.",
+  "Quand arroser le monstera.",
+  "Le code du portail.",
+  "Quand vérifier le pH de la piscine.",
+  "La tarte de mamie.",
+  "Le numéro du plombier.",
+  "Ce qui manque dans le placard.",
+  "Tout ça tenait dans une seule tête."
+]
+
+const tiles = [
+  { ink: "blue", section: "Agenda", text: "Une chose demain" },
+  { ink: "green", section: "Plantes", text: "Une plante a soif" },
+  { ink: "cream", section: "Infos", text: "Wi-Fi, codes" },
+  { ink: "sky", section: "Équipements", text: "Rien en retard" },
+  { ink: "coral", section: "Cuisine", text: "Idée : tarte de mamie" },
+  { ink: "orange", section: "Adresses", text: "Une adresse" },
+  { ink: "pink", section: "Courses", text: "Riz, et 2 autres articles" }
+]
+
+// x, y: position on a wide screen; sx, sy: on a tall one (percent of the stage); r: tilt of the paper.
+const papers = [
+  {
+    ink: "yellow", drawing: "bin", text: "Jaune : le mardi, une semaine sur deux",
+    x: 48, y: 25, sx: 20, sy: 42, r: -7
+  },
+  {
+    ink: "green", drawing: "monstera", text: "Le monstera : à arroser tous les 7 jours",
+    x: 88, y: 22, sx: 80, sy: 38, r: 6
+  },
+  { ink: "cream", drawing: "note", text: "Portail : 8412", x: 46, y: 54, sx: 16, sy: 61, r: 4 },
+  { ink: "sky", drawing: "pool", text: "Piscine : le pH, chaque semaine", x: 90, y: 50, sx: 84, sy: 59, r: -5 },
+  {
+    ink: "coral", drawing: "pot", text: "Tarte de mamie : 3 œufs, 200 g de farine",
+    x: 49, y: 84, sx: 22, sy: 79, r: -4
+  },
+  { ink: "orange", drawing: "book", text: "Plombier : 06 39 98 12 34", x: 86, y: 78, sx: 80, sy: 77, r: 7 },
+  { ink: "pink", drawing: "cart", text: "Riz, œufs, terreau", x: 70, y: 90, sx: 52, sy: 90, r: -9 }
+]
+
+// French typography: a non-breaking space before the colon.
+const french = (text: string) => text.replace(" :", " :")
+---
+<section class="pandora" id="memoire" aria-labelledby="memoire-titre">
+  <div class="box-stage">
+    <div class="box-scene">
+      <h2 class="sr-only" id="memoire-titre">Ta maison a enfin une mémoire</h2>
+      <ol class="box-lines" role="list">
+        <li class="intro">Ce que sait ta maison traîne un peu&nbsp;partout.</li>
+        {lines.map((line, index) => <li style={`--k: ${index}`}>{line}</li>)}
+        <li class="mark"><span>Maintenant, toute la maison le&nbsp;sait.</span></li>
+      </ol>
+      <div class="box-phone" aria-hidden="true">
+        <div class="pin">
+          <div class="phone">
+            <div class="screen">
+              <div class="bar">Easy Home</div>
+              <div class="tiles">
+                {tiles.map((tile, index) => (
+                  <span class="tile" data-ink={tile.ink} style={`--k: ${index}`}>
+                    <b>{tile.section}</b>{french(tile.text)}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="box-things" aria-hidden="true">
+        {papers.map((paper, index) => (
+          <div
+            class="thing"
+            style={`--k: ${index}; --x: ${paper.x}; --y: ${paper.y}; --sx: ${paper.sx}; --sy: ${paper.sy}; ` +
+              `--r: ${paper.r}deg`}
+          >
+            <div class="pin">
+              <div class="paper" data-ink={paper.ink}>
+                <Drawing name={paper.drawing} />
+                <p>{french(paper.text)}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
