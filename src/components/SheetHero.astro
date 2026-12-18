@@ -1,0 +1,24 @@
+---
+import Drawing from "./Drawing.astro"
+import { sectionByKey } from "../data/sections"
+
+// The top of a section page: the section's poster from the wall, grown to the width of the screen. It shares its
+// view transition name with the wall poster, so the poster grows into it (vitrine.css, "A section page").
+interface Props {
+  section: string
+}
+
+const section = sectionByKey(Astro.props.section)
+---
+<section
+  class="poster sheet-hero"
+  data-ink={section.ink}
+  style={`view-transition-name: ${section.key}`}
+  aria-labelledby="titre"
+>
+  <Drawing name={section.drawing} />
+  <a class="back" href="/">← Le mur</a>
+  <p class="eyebrow">{section.title}</p>
+  <h1 id="titre"><slot name="title" /></h1>
+  <p class="lead"><slot /></p>
+</section>

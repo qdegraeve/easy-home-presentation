@@ -20,10 +20,29 @@ const { title, description } = Astro.props
     <!-- Not indexed until the launch: the name, the price and the waiting list are still open. -->
     <meta name="robots" content="noindex" />
     <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
     <script is:inline>
-      // Arriving by a view transition (vitrine.css): the wall is already there, it is not printed again.
+      // Between the wall and a section page (vitrine.css, "A section page"): the poster of that page grows into it,
+      // or shrinks back into the wall, while the others fall. Going to the page, the page's class wins on its own.
+      // Coming back, the wall marks the poster of the page it comes from, noted when that page was left (works
+      // without the Navigation API). Arriving this way, the wall is not printed again.
+      const remember = (path) => {
+        try { sessionStorage.setItem("left", path) } catch { /* storage refused: the poster falls with the others */ }
+      }
+      const leftPage = () => {
+        try { return sessionStorage.getItem("left") } catch { return null }
+      }
+      addEventListener("pageswap", () => remember(location.pathname))
       addEventListener("pagereveal", (event) => {
-        if (event.viewTransition) document.documentElement.classList.add("vt")
+        document.querySelectorAll(".wall > a.poster").forEach((poster) => {
+          poster.style.removeProperty("view-transition-class")
+        })
+        if (!event.viewTransition) return
+        document.documentElement.classList.add("vt")
+        const origin = leftPage()
+        const poster = origin && [...document.querySelectorAll(".wall > a.poster")]
+          .find((candidate) => candidate.getAttribute("href") === origin)
+        poster?.style.setProperty("view-transition-class", "sheet")
       })
     </script>
   </head>

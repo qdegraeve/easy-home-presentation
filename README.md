@@ -21,7 +21,8 @@ npm run preview   # sert dist/ comme en ligne
 |---|---|
 | `src/pages/` | Une page par fichier : l'accueil (`index.astro`), puis une page par section |
 | `src/layouts/Base.astro` | L'en-tête, la liste d'attente et le pied de page communs |
-| `src/components/` | Le mur, la boîte, les dessins |
+| `src/data/sections.ts` | Les sections du mur : encre, dessin, et l'adresse de leur page quand elle existe |
+| `src/components/` | Le mur, la boîte, les dessins, et les pièces des pages de section |
 | `src/styles/vitrine.css` | Toute la charte : encres, affiches, mouvement |
 | `src/scripts/motion.js` | Le seul JavaScript : jouer ce qui est visible, la Pause, la souris sur le mur |
 | `src/drawings/`, `public/fonts/` | Copiés depuis l'app (`app/assets/images/drawings`, `app/assets/fonts`) |

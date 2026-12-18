@@ -1,0 +1,18 @@
+---
+import { sectionByKey } from "../data/sections"
+
+// A section's poster on the wall: a link to its page once the page exists, with the arrow that shows on hover.
+interface Props {
+  section: string
+  class: string
+  index: number
+}
+
+const { section: key, class: className, index } = Astro.props
+const section = sectionByKey(key)
+const Tag = section.page ? "a" : "article"
+---
+<Tag class={`poster ${className}`} data-ink={section.ink} style={`--i: ${index}`} href={section.page}>
+  <slot />
+  {section.page && <span class="go" aria-hidden="true">→</span>}
+</Tag>

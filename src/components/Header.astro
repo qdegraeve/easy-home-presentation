@@ -1,5 +1,9 @@
 ---
-// The menu only lists pages that exist: the section pages come one or two per PR.
+import { sections } from "../data/sections"
+
+// The menu lists the section pages that exist (src/data/sections.ts).
+const pages = sections.filter((section) => section.page)
+const current = (path: string) => (Astro.url.pathname === path ? "page" : undefined)
 ---
 <header class="top">
   <a class="brand" href="/" aria-label="Easy Home, le mur">
@@ -22,6 +26,7 @@
   </a>
   <nav class="nav" aria-label="Principale">
     <a href="/#memoire">Ce qu’elle retient</a>
+    <a href="/cuisine/" aria-current={current("/cuisine/")}>Cuisine</a>
     <a href="/#pour-qui">Pour qui</a>
     <a href="/#questions">Questions</a>
     <details class="menu">
@@ -29,6 +34,9 @@
       <ul>
         <li><a href="/">Le mur</a></li>
         <li><a href="/#memoire">Ce qu’elle retient</a></li>
+        {pages.map((section) => (
+          <li><a href={section.page} aria-current={current(section.page)}>{section.title}</a></li>
+        ))}
         <li><a href="/#pour-qui">Pour qui</a></li>
         <li><a href="/#questions">Questions</a></li>
       </ul>

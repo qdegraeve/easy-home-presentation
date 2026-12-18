@@ -1,0 +1,26 @@
+---
+import Drawing from "./Drawing.astro"
+import { sections } from "../data/sections"
+
+// "Et le reste de la maison": the other sections, small. Those with a page are links.
+interface Props {
+  current: string
+}
+
+const others = sections.filter((section) => section.key !== Astro.props.current)
+---
+<section class="band" aria-labelledby="more-titre">
+  <div class="wrap"><h2 id="more-titre">Et le reste de la maison.</h2></div>
+  <div class="more">
+    {others.map((section) => {
+      const Tag = section.page ? "a" : "div"
+      return (
+        <Tag class="poster" data-ink={section.ink} href={section.page}>
+          <Drawing name={section.drawing} />
+          <h3>{section.title}</h3>
+          <p>{section.short}</p>
+        </Tag>
+      )
+    })}
+  </div>
+</section>
