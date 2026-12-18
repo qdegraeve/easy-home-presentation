@@ -10,7 +10,11 @@ import SheetHero from "../components/SheetHero.astro"
 const description = "Chaque plante son arrosage, la pluie qui compte, et une photo pour savoir comment elle va : " +
   "l’IA propose, tu valides."
 ---
-<Base title="Plantes : l’arrosage au bon moment, et la pluie qui compte | Easy Home" description={description}>
+<Base
+  title="Plantes : l’arrosage au bon moment, et la pluie qui compte | Easy Home"
+  description={description}
+  image="/partage/plantes.png"
+>
   <SheetHero section="plants">
     <Fragment slot="title">L’arrosage, au bon moment.</Fragment>
     Chacune son rythme, la pluie qui compte, et une photo quand une feuille jaunit&nbsp;: plus de plante oubliée sur

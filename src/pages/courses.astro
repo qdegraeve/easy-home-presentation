@@ -9,7 +9,11 @@ import SheetHero from "../components/SheetHero.astro"
 const description = "Une seule liste de courses pour le foyer, à jour chez tous : un nom et Entrée, le magasin et le " +
   "rayon retenus, et des coches gardées jusqu’au retour du réseau."
 ---
-<Base title="Courses : une liste à jour chez tout le foyer | Easy Home" description={description}>
+<Base
+  title="Courses : une liste à jour chez tout le foyer | Easy Home"
+  description={description}
+  image="/partage/courses.png"
+>
   <SheetHero section="shopping">
     <Fragment slot="title">À jour chez tous.</Fragment>
     Une seule liste pour le foyer&nbsp;: ce que tu ajoutes, les autres le voient aussitôt, et celui qui passe au

@@ -9,7 +9,11 @@ import SheetHero from "../components/SheetHero.astro"
 const description = "La piscine, le chauffe-eau, le lave-vaisselle : l’entretien proposé tout prêt, ce qui est bon " +
   "à savoir, et les échanges du foyer, au même endroit."
 ---
-<Base title="Équipements : l’entretien de la maison, et son mode d’emploi | Easy Home" description={description}>
+<Base
+  title="Équipements : l’entretien de la maison, et son mode d’emploi | Easy Home"
+  description={description}
+  image="/partage/equipements.png"
+>
   <SheetHero section="equipment">
     <Fragment slot="title">Le mode d’emploi de chacun.</Fragment>
     La piscine, le chauffe-eau, le lave-vaisselle&nbsp;: ce qu’il faut faire, quand, et comment. Même quand celui qui

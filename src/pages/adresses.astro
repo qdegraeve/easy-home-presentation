@@ -9,7 +9,11 @@ import SheetHero from "../components/SheetHero.astro"
 const description = "Le médecin, le plombier, la pizzeria du coin : le numéro, l’adresse et le menu à un geste, " +
   "pour tout le foyer."
 ---
-<Base title="Adresses : le carnet du foyer, un geste pour appeler | Easy Home" description={description}>
+<Base
+  title="Adresses : le carnet du foyer, un geste pour appeler | Easy Home"
+  description={description}
+  image="/partage/adresses.png"
+>
   <SheetHero section="addresses">
     <Fragment slot="title">Un geste pour appeler.</Fragment>
     Le médecin, le plombier, la pizzeria du coin&nbsp;: le numéro, l’adresse et le menu, au même endroit pour tout le

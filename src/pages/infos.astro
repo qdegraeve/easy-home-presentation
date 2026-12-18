@@ -9,7 +9,11 @@ import SheetHero from "../components/SheetHero.astro"
 const description = "Le Wi-Fi, le code du portail, la boîte à clés : les infos pratiques du foyer, chiffrées dans la " +
   "base, les sensibles masquées jusqu’à « Afficher »."
 ---
-<Base title="Infos : le Wi-Fi et les codes de la maison, à l’abri | Easy Home" description={description}>
+<Base
+  title="Infos : le Wi-Fi et les codes de la maison, à l’abri | Easy Home"
+  description={description}
+  image="/partage/infos.png"
+>
   <SheetHero section="infos">
     <Fragment slot="title">Les codes, à l’abri.</Fragment>
     Le Wi-Fi, le code du portail, la boîte à clés, le compteur d’eau&nbsp;: au même endroit pour tout le foyer, et
