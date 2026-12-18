@@ -30,7 +30,7 @@ const description = "La poubelle une semaine sur deux, le filtre de la piscine, 
     <Fragment slot="screen">
       <div class="bar">Ajouter une tâche</div>
       <div class="card">
-        <div class="field"><small>Nom</small><span class="typed">Sortir la poubelle jaune</span></div>
+        <div class="field"><small>Tâche</small><span class="typed">Sortir la poubelle jaune</span></div>
         <div class="field">
           <small>Quand&nbsp;?</small>
           <span class="kinds">
@@ -41,8 +41,15 @@ const description = "La poubelle une semaine sur deux, le filtre de la piscine, 
             <span>Quand il le faut</span>
           </span>
         </div>
-        <div class="field in-3"><small>Tous les</small>2 semaines, le mardi</div>
-        <p class="preview in-4">Prochaines fois&nbsp;: mar. 22 déc., mar. 5 janv., mar. 19 janv.</p>
+        <div class="field in-3"><small>Tous les</small>2 semaines</div>
+        <div class="field in-3">
+          <small>Le</small>
+          <span class="days"><i>L</i><i class="on">M</i><i>M</i><i>J</i><i>V</i><i>S</i><i>D</i></span>
+        </div>
+        <p class="preview in-4">
+          <b>Toutes les 2 semaines, le mardi</b>
+          Prochaines fois&nbsp;: mar. 22 déc., mar. 5 janv. et mar. 19 janv.
+        </p>
         <div class="field in-5"><small>Rappel le jour même</small>19:00</div>
         <div class="field check"><span class="box"><i class="tick-6">✓</i></span>À ne pas rater</div>
       </div>
@@ -69,7 +76,7 @@ const description = "La poubelle une semaine sur deux, le filtre de la piscine, 
         <div class="notif out-3">
           <small>Easy Home</small>
           <strong>3 tâches aujourd’hui</strong>
-          <p>Sortir la poubelle jaune, arroser 2 plantes</p>
+          <p>Ce soir 19 h&nbsp;: sortir la poubelle jaune, arroser 2 plantes</p>
         </div>
         <div class="out-7">
           <div class="notif in-3">
@@ -110,8 +117,10 @@ const description = "La poubelle une semaine sur deux, le filtre de la piscine, 
         <p class="day"><b>Mar. 22</b><span data-of="house" class="critical">Poubelle jaune</span></p>
       </div>
       <div class="drawer in-3">
-        <h4>Aujourd’hui · À faire</h4>
-        <p class="task" data-of="plants"><span class="box"><i class="tick-4">✓</i></span>Arroser · 2 plantes</p>
+        <h4>À faire · 2</h4>
+        <p class="task" data-of="plants">
+          <span class="box"><i class="tick-4">✓</i></span>Arroser<span class="count">2</span>
+        </p>
         <p class="task out-7" data-of="equipment">
           <span class="box"></span>Nettoyer le filtre<small>Piscine</small>
           <span class="chip small press-6">Reporter</span>

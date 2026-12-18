@@ -19,13 +19,13 @@ const description = "Chaque plante son arrosage, la pluie qui compte, et une pho
 
   <Journey id="j1" step="1. Ajouter" title="Un nom, une place, un rythme." screen="j-plant">
     <p>
-      Donne-lui un nom et un emplacement&nbsp;: la terrasse, le salon. Un emplacement dehors, à découvert, reçoit la
-      pluie. Choisis l’arrosage, tous les 4 jours par exemple&nbsp;; la photo est facultative, et l’analyse saura en
-      déduire l’espèce et l’arrosage.
+      Donne-lui un nom et un emplacement&nbsp;: la terrasse, le salon. Dehors, à découvert&nbsp;? Coche «&nbsp;reçoit
+      la pluie&nbsp;». Choisis l’arrosage, tous les 4 jours par exemple. La photo est facultative&nbsp;: si l’analyse
+      est ouverte sur ton compte, elle part aussitôt pour trouver l’espèce et l’arrosage.
     </p>
     <ol role="list">
       <li>Donne-lui un nom et un emplacement.</li>
-      <li>Prends-la en photo, si tu veux.</li>
+      <li>Prends-la en photo, si tu veux&nbsp;: l’analyse s’en charge.</li>
       <li>Choisis l’arrosage, puis ajoute la plante.</li>
     </ol>
     <Fragment slot="screen">
@@ -49,38 +49,39 @@ const description = "Chaque plante son arrosage, la pluie qui compte, et une pho
   <div class="journey-band" style="--band: #35c781">
     <Journey id="j2" step="2. Arroser" title="Elle a soif, tu le sais." screen="j-water" flip>
       <p>
-        L’arrosage se compte depuis la dernière fois. Celles qui ont soif sont dans la journée de tout le
-        foyer&nbsp;: «&nbsp;J’ai arrosé&nbsp;», et personne ne repasse derrière toi. Dehors, la pluie compte&nbsp;:
-        10&nbsp;mm ou plus valent un arrosage, une petite pluie le reporte d’un jour.
+        L’arrosage se compte depuis la dernière fois. Celles qui ont soif sont sur l’accueil de tout le foyer&nbsp;:
+        tout est coché, décoche celles que tu n’as pas arrosées et valide. Personne ne repasse derrière toi. Dehors,
+        la pluie compte&nbsp;: 10&nbsp;mm ou plus valent un arrosage&nbsp;; de 3 à 10&nbsp;mm, il est reporté d’un
+        jour.
       </p>
       <ol role="list">
-        <li>Le matin&nbsp;: «&nbsp;2 plantes ont soif&nbsp;».</li>
-        <li>Arrose, puis «&nbsp;J’ai arrosé&nbsp;».</li>
-        <li>Il a plu cette nuit&nbsp;? L’app l’a déjà noté.</li>
+        <li>Sur l’accueil&nbsp;: «&nbsp;2 plantes ont soif&nbsp;».</li>
+        <li>Décoche celles que tu n’as pas arrosées, valide.</li>
+        <li>Il a plu&nbsp;? L’app le note chaque soir.</li>
       </ol>
       <Fragment slot="screen">
-        <div class="head" data-ink="green">
+        <div class="head press-2" data-ink="green">
           <strong class="stack">
-            <span class="out-6">2 plantes ont soif</span><span class="in-6">Tout le monde a bu</span>
+            <span class="out-7">2 plantes ont soif</span><span class="in-7">Tout le monde a bu</span>
           </strong>
         </div>
         <p class="rain">Pluie hier&nbsp;: elle compte comme un arrosage pour Bougainvillier.</p>
-        <div class="card">
-          <h4>Aujourd’hui</h4>
-          <p class="task">
-            Arroser Hibiscus de l’entrée
-            <span class="stack press-2">
-              <span class="chip small out-3">J’ai arrosé</span>
-              <span class="done in-3">Arrosée aujourd’hui</span>
-            </span>
-          </p>
-          <p class="task">
-            Arroser Monstera
-            <span class="stack press-4">
-              <span class="chip small out-5">J’ai arrosé</span>
-              <span class="done in-5">Arrosée aujourd’hui</span>
-            </span>
-          </p>
+        <div class="out-7">
+          <div class="drawer in-3">
+            <strong>Arroser 2 plantes</strong>
+            <p class="hint">Décoche celles que tu n’as pas arrosées.</p>
+            <h4>Terrasse</h4>
+            <p class="task">
+              <span>Hibiscus de l’entrée<small>tous les 4 jours · aujourd’hui</small></span>
+              <span class="box"><i>✓</i></span>
+            </p>
+            <h4>Salon</h4>
+            <p class="task">
+              <span>Monstera<small>tous les 7 jours · aujourd’hui</small></span>
+              <span class="box"><i>✓</i></span>
+            </p>
+            <span class="chip press-5">Valider les arrosages cochés</span>
+          </div>
         </div>
       </Fragment>
     </Journey>
@@ -89,8 +90,8 @@ const description = "Chaque plante son arrosage, la pluie qui compte, et une pho
   <Journey id="j3" step="3. Comprendre" title={"Une feuille jaunit\u00a0? Une photo."} screen="j-analysis">
     <p>
       Choisis ses photos, ajoute une remarque si tu veux («&nbsp;les feuilles du bas jaunissent&nbsp;»), et l’IA propose
-      l’espèce, l’état de la plante, l’arrosage et quoi faire, au naturel&nbsp;: jamais de pesticide de synthèse. Rien
-      ne change sans toi, chaque proposition a son bouton.
+      l’espèce, l’état de la plante, l’arrosage et quoi faire, en privilégiant les soins naturels. Rien ne change
+      sans toi&nbsp;: chaque proposition a son bouton.
     </p>
     <ol role="list">
       <li>Choisis jusqu’à 5 photos, et ta remarque.</li>
@@ -118,7 +119,6 @@ const description = "Chaque plante son arrosage, la pluie qui compte, et une pho
       <div class="card">
         <h4>Arrosage conseillé&nbsp;: tous les 6 jours</h4>
         <p class="row">
-          <small>Aujourd’hui&nbsp;: tous les 4 jours</small>
           <span class="chip small press-4 stack">
             <span class="out-5">Appliquer</span>
             <span class="in-5">Appliqué</span>
@@ -154,8 +154,11 @@ const description = "Chaque plante son arrosage, la pluie qui compte, et une pho
       <summary>Qu’est-ce qui part à l’IA&nbsp;?</summary>
       <div>
         <p>
-          Les photos choisies et ta remarque, avec ce que l’app sait de la plante et de son emplacement, et la position
-          de la maison à 1&nbsp;km près, pour le climat. Seulement quand tu lances une analyse.
+          Les photos choisies et ta remarque, avec ce que l’app sait de la plante (son arrosage) et de son emplacement
+          (exposition, altitude), la date, et la position de la maison à 1&nbsp;km près, pour le climat.
+        </p>
+        <p>
+          Quand tu lances une analyse, et quand tu ajoutes une plante avec sa photo, pour trouver son espèce.
         </p>
       </div>
     </details>
@@ -172,8 +175,9 @@ const description = "Chaque plante son arrosage, la pluie qui compte, et une pho
       <summary>Comment l’app sait qu’il a plu&nbsp;?</summary>
       <div>
         <p>
-          Elle demande la pluie de la veille à un service météo public, pour la position de la maison. Seules les
-          plantes d’un emplacement qui reçoit la pluie sont concernées&nbsp;: celles du salon ne comptent pas sur elle.
+          Chaque soir à 22&nbsp;h, elle demande la pluie du jour à un service météo public, pour la position de la
+          maison&nbsp;; le lendemain, l’accueil te le dit. Seules les plantes d’un emplacement qui reçoit la pluie sont
+          concernées&nbsp;: celles du salon ne comptent pas sur elle.
         </p>
       </div>
     </details>

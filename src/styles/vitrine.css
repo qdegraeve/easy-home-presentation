@@ -658,10 +658,10 @@ main { overflow-x: clip; }
   97%, 100% { opacity: 0; } }
 
 /* The screens of the other section pages: a form, tasks with the ink of their domain, the locked phone. */
-.screen .field { margin-top: 10px; font-weight: 700; }
-.screen .field:first-child { margin-top: 0; }
-.screen .field small, .screen .drawer h4 { display: block; font-size: 11px; font-weight: 800; letter-spacing: .04em;
-  text-transform: uppercase; }
+.j-task .field, .j-plant .field { margin-top: 10px; font-weight: 700; }
+.j-task .field:first-child, .j-plant .field:first-child { margin-top: 0; }
+.j-task .field small, .j-plant .field small, .screen .drawer h4 { display: block; font-size: 11px; font-weight: 800;
+  letter-spacing: .04em; text-transform: uppercase; }
 .screen .actions { padding: 2px 12px 12px; }
 .screen .chip.small { min-height: 28px; padding: 0 10px; font-size: 12px; }
 .screen .chip.stack { display: inline-grid; align-content: center; justify-items: center; }
@@ -682,12 +682,20 @@ main { overflow-x: clip; }
 .screen [data-of="plants"] { --of: #35c781; }
 .screen [data-of="equipment"] { --of: #8fd0ef; }
 .screen [data-of="house"] { --of: #c9bdf0; }
+.screen .drawer { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 16px 84px; background: #fff;
+  border-top: 2px solid var(--ink); border-radius: 22px 22px 0 0; }
+.screen .drawer h4 { margin: 8px 0 2px; }
 /* Agenda 1: a task is written down. */
 .j-task .kinds { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .j-task .kinds span span, .j-task .kinds > span:not(.stack) { padding: 2px 8px; border: 1.5px solid;
   border-radius: 99px; font-size: 12px; }
 .j-task .kinds .on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .j-task .preview { margin-top: 8px; padding: 6px 8px; background: var(--yellow); font-size: 12px; font-weight: 700; }
+.j-task .preview b { display: block; }
+.j-task .days { display: flex; gap: 4px; margin-top: 4px; }
+.j-task .days i { display: grid; place-items: center; width: 26px; height: 26px; border: 1.5px solid;
+  border-radius: 99px; font-size: 12px; font-style: normal; }
+.j-task .days .on { background: var(--ink); color: var(--paper); }
 .j-task .check { display: flex; align-items: center; gap: 8px; }
 .j-task .typed, .j-plant .typed { display: inline-block; max-width: 20em; overflow: hidden; white-space: nowrap;
   vertical-align: bottom; }
@@ -714,9 +722,8 @@ main { overflow-x: clip; }
 .j-week .day span { padding: 1px 8px; border-radius: 99px; background: var(--of); font-size: 12px; font-weight: 700; }
 .j-week .day .probable { background: none; border: 1.5px dashed var(--ink); }
 .j-week .day .critical { background: var(--alert); color: #fff; }
-.j-week .drawer { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 16px 84px; background: #fff;
-  border-top: 2px solid var(--ink); border-radius: 22px 22px 0 0; }
-.j-week .drawer h4 { margin-bottom: 4px; }
+.screen .task .count { margin-left: 4px; padding: 0 7px; border-radius: 99px;
+  background: color-mix(in srgb, var(--ink) 12%, transparent); font-size: 12px; }
 /* Plants 1 and 2: a plant comes in; it is watered, or the rain did it. */
 .j-plant .photo { position: relative; display: block; width: 72px; height: 72px; margin-top: 4px; overflow: hidden;
   border-radius: 10px; }
@@ -724,6 +731,12 @@ main { overflow-x: clip; }
 .j-plant .plant { margin: 0 12px; padding: 14px; }
 .j-plant .plant strong { display: block; font-size: 20px; letter-spacing: -.03em; }
 .j-water .head strong.stack { display: grid; }
+.j-water .drawer { padding-bottom: 20px; }
+.j-water .drawer > strong { display: block; font-size: 20px; letter-spacing: -.03em; }
+.j-water .hint { font-size: 12px; font-weight: 600; }
+.j-water .task { justify-content: space-between; }
+.j-water .task small { display: block; font-weight: 600; }
+.j-water .drawer .chip { margin-top: 12px; }
 .j-water .rain { margin: 0 12px 10px; padding: 8px 10px; background: #8fd0ef; font-size: 12px; font-weight: 700; }
 /* Plants 3: what the analysis proposes, accepted one by one. */
 .j-analysis .card h4 { text-transform: none; letter-spacing: -.01em; font-size: 14px; }
