@@ -6,7 +6,7 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll(".demo").forEach((demo) => {
   observer.observe(demo)
   const button = demo.querySelector(".pause")
-  button.addEventListener("click", () => {
+  button?.addEventListener("click", () => {
     button.setAttribute("aria-pressed", String(demo.classList.toggle("paused")))
   })
 })
@@ -33,7 +33,7 @@ if (wall && matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preferen
   })
 }
 
-// The waiting list is not wired up yet: the form must not reload the page.
-document.querySelectorAll("form[data-not-wired]").forEach((form) => {
-  form.addEventListener("submit", (event) => event.preventDefault())
+// An anchor of the menu stays on the page: close the menu so it does not cover where the page went.
+document.querySelectorAll(".menu a").forEach((link) => {
+  link.addEventListener("click", () => link.closest(".menu").removeAttribute("open"))
 })
