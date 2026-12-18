@@ -19,7 +19,8 @@ affiches) font foi. Les lire avant de changer la structure ou le ton du site.
 - **Une page n'est liée que si elle existe** : la CI vérifie les liens et les ancres.
 - **Ajouter une page de section** : `src/pages/<nom>.astro` sur le modèle de `cuisine.astro` (`SheetHero`, deux
   ou trois `Journey`, les questions, `MoreSections`), puis son adresse dans `page` de `src/data/sections.ts` : son
-  affiche du mur devient un lien, et la transition entre les deux marche d'elle-même.
+  affiche du mur devient un lien, et la transition entre les deux marche d'elle-même. Le lien de la barre
+  d'en-tête sur ordinateur (`Header.astro`) s'ajoute à la main.
 - Style : 2 espaces, 120 caractères au plus par ligne, pas de ligne vide en fin de fichier.
 - Dépendances : la version la plus récente datant d'au moins deux semaines, figée dans `package.json`.
 

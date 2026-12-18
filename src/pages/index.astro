@@ -11,6 +11,8 @@ const description = "Tâches et rappels, courses, recettes, codes, adresses : to
   title="Easy Home : tout ce que sait ta maison, au même endroit"
   description={description}
 >
+  <!-- The wall is parsed before the page shows, so that a view transition finds the poster to shrink back into. -->
+  <link slot="head" rel="expect" href="#memoire" blocking="render" />
   <Wall />
   <Pandora />
 

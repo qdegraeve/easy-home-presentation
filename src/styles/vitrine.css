@@ -90,7 +90,7 @@ a.poster:hover .drawing, .poster:has(> a:hover) .drawing { transform: rotate(-6d
 .menu ul { position: absolute; right: 0; top: calc(100% + 10px); min-width: 270px; margin: 0; padding: 8px 0;
   list-style: none; background: var(--paper); border: 2px solid var(--ink); box-shadow: -8px 8px 0 var(--pink); }
 .menu a { display: block; padding: 10px 20px; font-size: 19px; font-weight: 800; text-decoration: none; }
-.menu a:hover { text-decoration: underline; }
+.menu a:hover, .menu a[aria-current] { text-decoration: underline; }
 
 /* The wall: the first screen is the wall of the app, edge to edge. */
 .wall { display: grid; grid-template-columns: repeat(8, 1fr);
@@ -548,6 +548,7 @@ main { overflow-x: clip; }
 .more h3 { font-size: 28px; }
 .more p { margin-top: 6px; font-weight: 600; font-size: 17px; line-height: 1.25; }
 .more .drawing { width: 40%; right: -6%; bottom: -22%; }
+.more a.poster:focus-visible { outline-offset: -8px; }
 
 @media (max-width: 1100px) {
   .nav > a:not(.btn) { display: none; }
