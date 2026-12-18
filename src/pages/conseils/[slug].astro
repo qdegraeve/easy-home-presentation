@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from "astro:content"
+import Base from "../../layouts/Base.astro"
+import Drawing from "../../components/Drawing.astro"
+import { sectionByKey } from "../../data/sections"
+
+// An advice article (src/content/conseils/), then the section of the app that remembers it for you.
+export async function getStaticPaths() {
+  const articles = await getCollection("conseils")
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }))
+}
+
+const { article } = Astro.props
+const { Content } = await render(article)
+const { title, description, published } = article.data
+const section = sectionByKey(article.data.section)
+const image = `/partage${section.page?.replace(/\/$/, "") ?? "/accueil"}.png`
+const day = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" })
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  inLanguage: "fr",
+  datePublished: published.toISOString().slice(0, 10),
+  image: Astro.site ? new URL(image, Astro.site).href : image,
+  author: { "@type": "Organization", name: "Easy Home" }
+}
+---
+<Base
+  title={`${title} | Easy Home`}
+  description={description}
+  image={image}
+  type="article"
+  structuredData={structuredData}
+>
+  <article class="band wrap legal article" aria-labelledby="titre">
+    <p class="eyebrow"><a href="/conseils/">Conseils</a></p>
+    <h1 id="titre">{title}</h1>
+    <p class="lead">{description}</p>
+    <p class="updated">
+      Publié le <time datetime={published.toISOString().slice(0, 10)}>{day.format(published)}</time>
+    </p>
+    <Content />
+  </article>
+  {section.page && (
+    <div class="wrap">
+      <a class="poster article-next" data-ink={section.ink} href={section.page}>
+        <Drawing name={section.drawing} />
+        <span class="eyebrow">Dans Easy Home · {section.title}</span>
+        <strong>{section.short}</strong>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+    </div>
+  )}
+</Base>

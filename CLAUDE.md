@@ -24,6 +24,10 @@ affiches) font foi. Les lire avant de changer la structure ou le ton du site.
   le moment de la boucle de 12 s, `vitrine.css`) ; `stack` superpose deux états. Sans mouvement, l'écran montre sa
   fin : il doit se suffire à lui-même. Une même balise ne porte qu'une de ces classes : une seule animation, vérifié
   par `npm test`.
+- **Conseils** (`src/content/conseils/`) : un article d'entretien utile en soi, qui finit par ce que l'app en retient.
+  Format et typographie dans le README.
+- **Référencement** : chaque page passe son image de partage à `Base` (`image`) ; une page qui change d'allure se
+  redessine avec `scripts/share-images.mjs`. Le `noindex` reste jusqu'à l'ouverture (README, « Mise en ligne »).
 - Style : 2 espaces, 120 caractères au plus par ligne, pas de ligne vide en fin de fichier.
 - Dépendances : la version la plus récente datant d'au moins deux semaines, figée dans `package.json`.
 

@@ -10,7 +10,11 @@ import SheetHero from "../components/SheetHero.astro"
 const description = "Colle une recette, ajuste les portions, envoie les manquants aux courses et cuisine pas à pas, " +
   "écran allumé. Le livre de cuisine de ton foyer."
 ---
-<Base title="Cuisine : les recettes de ton foyer, partagées | Easy Home" description={description}>
+<Base
+  title="Cuisine : les recettes de ton foyer, partagées | Easy Home"
+  description={description}
+  image="/partage/cuisine.png"
+>
   <SheetHero section="kitchen">
     <Fragment slot="title">Les recettes qu’on refait vraiment.</Fragment>
     La tarte de mamie, le cari du dimanche, «&nbsp;sans piment pour les petits&nbsp;»&nbsp;: le livre de cuisine du

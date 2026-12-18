@@ -2,7 +2,12 @@
 import Base from "../layouts/Base.astro"
 import Notice from "../components/Notice.astro"
 ---
-<Base title="Page introuvable : Easy Home" description="Cette page n’existe pas, ou plus." signup={false}>
+<Base
+  title="Page introuvable : Easy Home"
+  description="Cette page n’existe pas, ou plus."
+  signup={false}
+  canonical={false}
+>
   <Notice ink="lilac" drawing="house">
     <Fragment slot="title">Cette page n’existe pas, ou&nbsp;plus.</Fragment>
     Tout le reste est sur le mur.

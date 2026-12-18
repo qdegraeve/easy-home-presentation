@@ -9,7 +9,11 @@ import SheetHero from "../components/SheetHero.astro"
 const description = "La poubelle une semaine sur deux, le filtre de la piscine, l’arrosage : une fois notée, " +
   "la tâche revient au bon moment, avec un rappel sur le téléphone de chacun."
 ---
-<Base title="Agenda : les tâches de la maison, rappelées au bon moment | Easy Home" description={description}>
+<Base
+  title="Agenda : les tâches de la maison, rappelées au bon moment | Easy Home"
+  description={description}
+  image="/partage/agenda.png"
+>
   <SheetHero section="agenda">
     <Fragment slot="title">Arrête d’y penser.</Fragment>
     La poubelle jaune une semaine sur deux, le filtre de la piscine, l’arrosage&nbsp;: note-le une fois, l’app te le

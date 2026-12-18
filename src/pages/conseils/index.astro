@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content"
+import Base from "../../layouts/Base.astro"
+
+// The list of the advice articles, the most recent first.
+const articles = (await getCollection("conseils"))
+  .sort((first, second) => second.data.published.getTime() - first.data.published.getTime())
+const description = "L’entretien de la maison, une question à la fois : ce qu’il faut faire, quand, et comment."
+---
+<Base title="Conseils pour la maison | Easy Home" description={description}>
+  <section class="band wrap legal article" aria-labelledby="titre">
+    <h1 id="titre">Conseils pour la maison.</h1>
+    <p class="lead">{description}</p>
+    <ul class="articles" role="list">
+      {articles.map((article) => (
+        <li>
+          <a href={`/conseils/${article.id}/`}>{article.data.title}</a>
+          <p>{article.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

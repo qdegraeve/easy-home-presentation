@@ -6,10 +6,21 @@ import Wall from "../components/Wall.astro"
 
 const description = "Tâches et rappels, courses, recettes, codes, adresses : tout ce que sait ta maison, " +
   "au même endroit et partagé avec ton foyer."
+// What the app is, for search engines (schema.org). No price nor rating until they exist.
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Easy Home",
+  description,
+  applicationCategory: "LifestyleApplication",
+  operatingSystem: "Android, navigateur web",
+  inLanguage: "fr"
+}
 ---
 <Base
   title="Easy Home : tout ce que sait ta maison, au même endroit"
   description={description}
+  structuredData={structuredData}
 >
   <!-- The wall is parsed before the page shows, so that a view transition finds the poster to shrink back into. -->
   <link slot="head" rel="expect" href="#memoire" blocking="render" />

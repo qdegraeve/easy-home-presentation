@@ -9,7 +9,11 @@ import SheetHero from "../components/SheetHero.astro"
 const description = "Membres, gestionnaires, invités : chacun voit ce qui le concerne. Ce que l’app garde, qui le " +
   "voit, à qui elle l’envoie, et comment partir."
 ---
-<Base title="Tes données : ce que chacun voit, et ce que l’app garde | Easy Home" description={description}>
+<Base
+  title="Tes données : ce que chacun voit, et ce que l’app garde | Easy Home"
+  description={description}
+  image="/partage/confiance.png"
+>
   <SheetHero section="trust">
     <Fragment slot="title">Ce que chacun voit.</Fragment>
     Le foyer voit la maison, l’invité ce que tu lui ouvres, et personne d’autre. Pas de publicité, aucune donnée
