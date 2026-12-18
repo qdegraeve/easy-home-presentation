@@ -1,0 +1,129 @@
+---
+import Base from "../layouts/Base.astro"
+import Journey from "../components/Journey.astro"
+import MoreSections from "../components/MoreSections.astro"
+import SheetHero from "../components/SheetHero.astro"
+
+// Every sentence and every screen follows the app (the practical infos, config/catalogue.yml, HouseholdInfoPolicy,
+// ADR 0023): read them again against the code before changing them.
+const description = "Le Wi-Fi, le code du portail, la boîte à clés : les infos pratiques du foyer, chiffrées dans la " +
+  "base, les sensibles masquées jusqu’à « Afficher »."
+---
+<Base title="Infos : le Wi-Fi et les codes de la maison, à l’abri | Easy Home" description={description}>
+  <SheetHero section="infos">
+    <Fragment slot="title">Les codes, à l’abri.</Fragment>
+    Le Wi-Fi, le code du portail, la boîte à clés, le compteur d’eau&nbsp;: au même endroit pour tout le foyer, et
+    plus de mot de passe écrit au dos d’un ticket.
+  </SheetHero>
+
+  <Journey id="j1" step="1. Ranger" title="Une fois, pour tout le foyer." screen="j-info">
+    <p>
+      Choisis ce que c’est&nbsp;: le Wi-Fi, un code d’entrée, l’alarme, la boîte à clés, un compteur. L’app demande ce
+      qu’il faut (le réseau et le mot de passe, où est le compteur). Coche «&nbsp;Sensible&nbsp;» pour un code ou un
+      mot de passe&nbsp;: il restera masqué jusqu’à «&nbsp;Afficher&nbsp;».
+    </p>
+    <ol role="list">
+      <li>Choisis le type d’info.</li>
+      <li>Remplis ce qu’elle demande.</li>
+      <li>Coche «&nbsp;Sensible&nbsp;» si c’est un secret.</li>
+    </ol>
+    <Fragment slot="screen">
+      <div class="bar">Ajouter une info</div>
+      <div class="card">
+        <div class="field">
+          <small>Quelle info&nbsp;?</small>
+          <span class="kinds">
+            <span class="stack press-1"><span class="out-2">Wi-Fi</span><span class="in-2 on">Wi-Fi</span></span>
+            <span>Code d’entrée</span><span>Alarme</span><span>Boîte à clés</span><span>Compteur</span>
+            <span>Autre</span>
+          </span>
+        </div>
+        <div class="field in-3"><small>Titre</small>Wi-Fi</div>
+        <div class="field in-3"><small>Réseau</small>Maison-5G</div>
+        <div class="field in-4"><small>Mot de passe</small>tortue-bleue-42</div>
+        <div class="field check in-5"><span class="box"><i class="tick-6">✓</i></span>Sensible</div>
+      </div>
+      <div class="actions"><span class="chip press-7">Ajouter l’info</span></div>
+      <p class="toast in-8">Info «&nbsp;Wi-Fi&nbsp;» ajoutée.</p>
+    </Fragment>
+  </Journey>
+
+  <div class="journey-band" style="--band: #ffe100">
+    <Journey id="j2" step="2. Retrouver" title="Afficher, copier, coller." screen="j-infos" flip>
+      <p>
+        Les infos sont rangées comme on les cherche&nbsp;: internet, entrer dans la maison, la maison. Une info
+        sensible reste masquée jusqu’à «&nbsp;Afficher&nbsp;», puis «&nbsp;Copier&nbsp;» pour la coller dans le
+        téléphone d’un ami.
+      </p>
+      <ol role="list">
+        <li>Ouvre les infos.</li>
+        <li>«&nbsp;Afficher&nbsp;» le mot de passe du Wi-Fi.</li>
+        <li>«&nbsp;Copier&nbsp;», et colle-le.</li>
+      </ol>
+      <Fragment slot="screen">
+        <div class="bar">Infos pratiques</div>
+        <div class="card">
+          <h4>Internet</h4>
+          <p class="info">
+            <b>Wi-Fi</b><small>Maison-5G</small>
+            <span class="secret stack">
+              <span class="out-3">••••••••••</span><span class="in-3">tortue-bleue-42</span>
+            </span>
+          </p>
+          <p class="info-actions">
+            <span class="chip small press-2 stack">
+              <span class="out-3">Afficher</span><span class="in-3">Masquer</span>
+            </span>
+            <span class="chip small press-5 stack">
+              <span class="out-6">Copier</span><span class="in-6">Copié</span>
+            </span>
+          </p>
+        </div>
+        <div class="card">
+          <h4>Entrer dans la maison</h4>
+          <p class="info"><b>Boîte à clés</b><small>À gauche du portail</small><span class="secret">••••</span></p>
+        </div>
+        <div class="card">
+          <h4>La maison</h4>
+          <p class="info"><b>Compteur d’eau</b><small>Sous l’évier</small><span class="secret">N° 1234567</span></p>
+        </div>
+      </Fragment>
+    </Journey>
+  </div>
+
+  <section class="band wrap faq" id="questions" aria-labelledby="faq-titre">
+    <h2 id="faq-titre">Questions sur les Infos.</h2>
+    <details>
+      <summary>Les codes sont chiffrés&nbsp;?</summary>
+      <div>
+        <p>
+          Oui, la valeur (le code, le mot de passe) est chiffrée dans la base. La clé est sur le serveur&nbsp;: ce
+          n’est pas un chiffrement de bout en bout.
+        </p>
+        <p>
+          Le masque évite un regard par-dessus l’épaule&nbsp;; la vraie protection, c’est que seuls les membres du foyer
+          y ont accès.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Un invité les voit&nbsp;?</summary>
+      <div><p>Pas pour l’instant&nbsp;: aucune, même si tu lui ouvres tout le reste.</p></div>
+    </details>
+    <details>
+      <summary>Un code peut-il partir dans une notification&nbsp;?</summary>
+      <div>
+        <p>
+          Non&nbsp;: une valeur n’entre ni dans une notification, ni dans un e-mail, ni dans les journaux du
+          serveur.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Et une info qui n’est pas dans la liste&nbsp;?</summary>
+      <div><p>«&nbsp;Autre&nbsp;»&nbsp;: un nom, une valeur et un détail, comme tu veux.</p></div>
+    </details>
+  </section>
+
+  <MoreSections current="infos" />
+</Base>

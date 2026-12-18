@@ -1,0 +1,140 @@
+---
+import Base from "../layouts/Base.astro"
+import Journey from "../components/Journey.astro"
+import MoreSections from "../components/MoreSections.astro"
+import SheetHero from "../components/SheetHero.astro"
+
+// Every sentence and every screen follows the app (the invitation form, the guest's access, the app's privacy page,
+// ADR 0019, 0020, 0023, 0024 and 0030): read them again against the code before changing them.
+const description = "Membres, gestionnaires, invités : chacun voit ce qui le concerne. Ce que l’app garde, qui le " +
+  "voit, à qui elle l’envoie, et comment partir."
+---
+<Base title="Tes données : ce que chacun voit, et ce que l’app garde | Easy Home" description={description}>
+  <SheetHero section="trust">
+    <Fragment slot="title">Ce que chacun voit.</Fragment>
+    Le foyer voit la maison, l’invité ce que tu lui ouvres, et personne d’autre. Pas de publicité, aucune donnée
+    vendue&nbsp;: voici ce que l’app garde, et où ça va.
+  </SheetHero>
+
+  <Journey id="j1" step="1. Inviter" title="Le voisin, pour les vacances." screen="j-invite">
+    <p>
+      Un membre voit tout et fait tout&nbsp;; un gestionnaire gère en plus le foyer et ses membres. Un invité ne voit
+      que ce que tu lui ouvres&nbsp;: les plantes, la piscine, la liste de courses, la cuisine, pendant les dates
+      choisies. Il peut faire ses tâches et recevoir leurs rappels, ou seulement regarder.
+    </p>
+    <ol role="list">
+      <li>Son adresse e-mail, et son rôle&nbsp;: invité.</li>
+      <li>Ce que tu lui ouvres, et les dates.</li>
+      <li>Le lien part, valable 7 jours, pour cette adresse seulement.</li>
+    </ol>
+    <Fragment slot="screen">
+      <div class="bar">Inviter quelqu’un</div>
+      <div class="card">
+        <div class="field"><small>E-mail</small><span class="typed">voisin@example.com</span></div>
+        <div class="field">
+          <small>Rôle</small>
+          <span class="kinds">
+            <span>Membre</span><span>Gestionnaire</span>
+            <span class="stack press-2"><span class="out-3">Invité</span><span class="in-3 on">Invité</span></span>
+          </span>
+        </div>
+      </div>
+      <div class="card in-4">
+        <h4>Ce que cette personne peut voir et faire</h4>
+        <p class="task"><span class="box"><i class="tick-5">✓</i></span>Toutes les plantes</p>
+        <p class="task"><span class="box"><i class="tick-6">✓</i></span>Piscine</p>
+        <p class="task"><span class="box"></span>Liste de courses</p>
+        <p class="task"><span class="radio on"></span>Faire les tâches ouvertes</p>
+        <p class="task"><span class="radio"></span>Lecture seule</p>
+        <p class="row"><small>Du 21 déc.</small><small>Au 3 janv.</small></p>
+      </div>
+      <div class="actions"><span class="chip press-7">Envoyer l’invitation</span></div>
+      <p class="toast in-8">Invitation envoyée à voisin@example.com.</p>
+    </Fragment>
+  </Journey>
+
+  <section class="band wrap faq" id="questions" aria-labelledby="faq-titre">
+    <h2 id="faq-titre">Questions sur tes données.</h2>
+    <details>
+      <summary>Qu’est-ce que l’app garde&nbsp;?</summary>
+      <div>
+        <p>
+          Ton adresse e-mail, ton prénom et ton mot de passe, chiffré et jamais lisible. Pour les notifications, un
+          identifiant de ton téléphone.
+        </p>
+        <p>
+          Ce que le foyer y met&nbsp;: plantes, équipements, tâches et leurs «&nbsp;Comment faire&nbsp;», photos,
+          commentaires, recettes, courses, infos et adresses, l’adresse de la maison, et le journal de ce qui a été
+          fait, par qui et quand.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Qui voit quoi&nbsp;?</summary>
+      <div>
+        <p>
+          Les membres du foyer voient ce que contient le foyer. Un invité ne voit que ce qui lui est ouvert, pendant la
+          période prévue&nbsp;; pour l’instant, jamais les infos pratiques ni les adresses.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>À qui l’app envoie-t-elle quelque chose&nbsp;?</summary>
+      <div>
+        <p>À quelques services, chacun pour ce qu’il fait&nbsp;:</p>
+        <ul>
+          <li>
+            Firebase (Google), pour les notifications sur Android&nbsp;: l’identifiant de ton téléphone et le texte de
+            chaque notification&nbsp;;
+          </li>
+          <li>Brevo, pour les e-mails (invitations, mot de passe oublié)&nbsp;: l’adresse et le message&nbsp;;</li>
+          <li>
+            Anthropic, quand une plante est analysée&nbsp;: ses photos, la plante, ta remarque, et la position de la
+            maison à 1&nbsp;km près, jamais son adresse&nbsp;; puis tes questions de suivi&nbsp;;
+          </li>
+          <li>Google, quand tu cherches une adresse&nbsp;: ce que tu tapes, et la position de la maison&nbsp;;</li>
+          <li>
+            l’IGN, service public, quand tu tapes l’adresse de la maison, puis des services publics de géographie et
+            de météo, qui reçoivent sa position pour l’altitude et la pluie&nbsp;;
+          </li>
+          <li>
+            le site d’une recette, quand tu l’importes par son lien&nbsp;: l’app lit la page, rien de toi ne part&nbsp;;
+          </li>
+          <li>
+            <span class="todo">
+              L’hébergeur et le réseau qui relient l’app à internet, qui voient passer les échanges&nbsp;: à décider
+            </span>
+          </li>
+        </ul>
+        <p>Pas de publicité, aucune donnée vendue.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Les codes sont chiffrés&nbsp;?</summary>
+      <div>
+        <p>
+          Les valeurs des infos pratiques (le mot de passe du Wi-Fi, le code du portail) sont chiffrées dans la base,
+          avec une clé gardée sur le serveur&nbsp;: ce n’est pas un chiffrement de bout en bout. Les sauvegardes sont
+          chiffrées avant de partir.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Où sont les données&nbsp;?</summary>
+      <div><p><span class="todo">Hébergement à l’ouverture&nbsp;: à décider</span></p></div>
+    </details>
+    <details>
+      <summary>Et si je veux partir&nbsp;?</summary>
+      <div>
+        <p>
+          Réglages, Mon compte, Supprimer mon compte, avec ton mot de passe&nbsp;: ton compte, tes sessions et tes
+          téléphones partent aussitôt, et un foyer où tu es seul part avec toi. Seul gestionnaire d’un foyer partagé,
+          tu en nommes d’abord un autre. Ce que tu as fait dans un foyer partagé y reste, sans ton nom.
+        </p>
+        <p>Les sauvegardes chiffrées gardent les données supprimées jusqu’à leur expiration, un an au plus.</p>
+      </div>
+    </details>
+  </section>
+
+  <MoreSections current="trust" />
+</Base>

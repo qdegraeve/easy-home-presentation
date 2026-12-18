@@ -35,9 +35,18 @@ export const sections: Section[] = [
     key: "kitchen", title: "Cuisine", ink: "coral", drawing: "pot", short: "Les recettes qu’on refait.",
     page: "/cuisine/"
   },
-  { key: "infos", title: "Infos", ink: "cream", drawing: "note", short: "Les codes, à l’abri." },
-  { key: "addresses", title: "Adresses", ink: "orange", drawing: "book", short: "Un geste pour appeler." },
-  { key: "trust", title: "Tes données", ink: "navy", drawing: "sliders", short: "Ce que chacun voit." }
+  {
+    key: "infos", title: "Infos", ink: "cream", drawing: "note", short: "Les codes, à l’abri.",
+    page: "/infos/"
+  },
+  {
+    key: "addresses", title: "Adresses", ink: "orange", drawing: "book", short: "Un geste pour appeler.",
+    page: "/adresses/"
+  },
+  {
+    key: "trust", title: "Tes données", ink: "navy", drawing: "sliders", short: "Ce que chacun voit.",
+    page: "/confiance/"
+  }
 ]
 
 export const sectionByKey = (key: string): Section => {

@@ -658,10 +658,10 @@ main { overflow-x: clip; }
   97%, 100% { opacity: 0; } }
 
 /* The screens of the other section pages: a form, tasks with the ink of their domain, the locked phone. */
-.j-task .field, .j-plant .field { margin-top: 10px; font-weight: 700; }
-.j-task .field:first-child, .j-plant .field:first-child { margin-top: 0; }
-.j-task .field small, .j-plant .field small, .screen .drawer h4 { display: block; font-size: 11px; font-weight: 800;
-  letter-spacing: .04em; text-transform: uppercase; }
+:is(.j-task, .j-plant, .j-info, .j-contact, .j-invite) .field { margin-top: 10px; font-weight: 700; }
+:is(.j-task, .j-plant, .j-info, .j-contact, .j-invite) .field:first-child { margin-top: 0; }
+:is(.j-task, .j-plant, .j-info, .j-contact, .j-invite) .field small, .screen .drawer h4 { display: block;
+  font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
 .screen .actions { padding: 2px 12px 12px; }
 .screen .chip.small { min-height: 28px; padding: 0 10px; font-size: 12px; }
 .screen .chip.stack { display: inline-grid; align-content: center; justify-items: center; }
@@ -671,6 +671,8 @@ main { overflow-x: clip; }
   color: var(--paper); font-size: 11px; font-weight: 800; }
 .screen .box { flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px;
   border: 2px solid var(--ink); }
+.screen .radio { flex: none; width: 18px; height: 18px; border: 2px solid var(--ink); border-radius: 99px; }
+.screen .radio.on { box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 9px var(--ink); }
 .screen .box i { font-style: normal; font-weight: 800; font-size: 14px; line-height: 1; }
 .screen .task { display: flex; align-items: center; gap: 8px; padding: 8px 0; font-weight: 700;
   border-top: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent); }
@@ -700,8 +702,9 @@ main { overflow-x: clip; }
 .j-task .days i { display: grid; place-items: center; width: 26px; height: 26px; border: 1.5px solid;
   border-radius: 99px; font-size: 12px; font-style: normal; }
 .j-task .days .on { background: var(--ink); color: var(--paper); }
-.j-task .check { display: flex; align-items: center; gap: 8px; }
-:is(.j-task, .j-plant, .j-history, .j-list) .typed { display: inline-block; max-width: 20em; overflow: hidden;
+.screen .check { display: flex; align-items: center; gap: 8px; }
+:is(.j-task, .j-plant, .j-history, .j-list, .j-info, .j-contact, .j-contacts, .j-invite) .typed {
+  display: inline-block; max-width: 20em; overflow: hidden;
   white-space: nowrap; vertical-align: bottom; }
 /* Agenda 2: the locked phone, in the morning, then in the evening. */
 .j-remind .screen { background: linear-gradient(#1d3bd1, #16247a); color: var(--paper); }
@@ -756,7 +759,7 @@ main { overflow-x: clip; }
   background: repeating-linear-gradient(-45deg, var(--bg) 0 12px, color-mix(in srgb, var(--bg) 70%, #fff) 12px 24px); }
 .j-sheet .pass { padding: 4px 0; font-size: 12px; font-weight: 700; }
 .j-sheet .pass.stack { display: grid; }
-.j-history .search { margin: 0 12px 10px; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 99px;
+.screen .search { margin: 0 12px 10px; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 99px;
   background: #fff; font-weight: 700; }
 .j-history .entry { padding: 8px 0; border-top: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent); }
 .j-history .entry:first-child { border-top: 0; }
@@ -768,8 +771,8 @@ main { overflow-x: clip; }
 .screen .hint { font-size: 12px; font-weight: 600; }
 .j-kind .drawer .chip { margin-top: 12px; }
 .j-kind .task small, .j-equipment .task small { margin-left: auto; }
-.j-equipment .panels { display: grid; }
-.j-equipment .panels > * { grid-area: 1 / 1; }
+.screen .panels { display: grid; }
+.screen .panels > * { grid-area: 1 / 1; }
 .j-equipment .note { font-size: 13px; font-weight: 600; }
 .j-equipment .comment { padding: 8px 0; font-size: 13px; font-weight: 600;
   border-top: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent); }
@@ -783,17 +786,29 @@ main { overflow-x: clip; }
   font-weight: 700; }
 .j-list .input .stack { display: grid; }
 .j-list .placeholder { color: color-mix(in srgb, var(--ink) 55%, transparent); }
-.j-list .suggest { display: flex; justify-content: space-between; gap: 8px; margin: 0 12px 8px; padding: 8px 12px;
+.screen .suggest { display: flex; justify-content: space-between; gap: 8px; margin: 0 12px 8px; padding: 8px 12px;
   background: var(--ink); color: var(--paper); }
-.j-list .suggest small { font-size: 12px; }
+.screen .suggest small { font-size: 12px; }
 .j-basket .bar .chip { margin-left: auto; }
 .j-basket .bar .count { background: var(--paper); color: var(--ink); }
 .j-basket .drawer { padding-bottom: 84px; }
 .j-basket .drawer s { text-decoration-thickness: 2px; }
 .j-basket .drawer .chip { margin-top: 8px; }
+/* Infos and addresses: a secret shown then copied, an address and its gestures. */
+.j-infos .info { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; padding: 6px 0; }
+.j-infos .info small { grid-column: 1; font-size: 12px; font-weight: 600; }
+.j-infos .secret { grid-column: 2; grid-row: 1 / 3; align-self: center; font-family: ui-monospace, monospace;
+  font-weight: 700; }
+.j-infos .info-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 4px; }
+.screen .contact { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 0; }
+.screen .contact small { font-size: 12px; font-weight: 600; }
+.j-contacts .note { font-size: 12px; font-weight: 600; }
+.j-contacts .gestures { display: flex; gap: 6px; margin-top: 10px; }
 .j-basket .toast { display: flex; justify-content: space-between; gap: 12px; }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.j-task, .j-plant, .j-history, .j-list) .typed { animation: type-line 12s infinite steps(24, end); }
+  :is(.j-task, .j-plant, .j-history, .j-list, .j-info, .j-contact, .j-contacts, .j-invite) .typed {
+    animation: type-line 12s infinite steps(24, end);
+  }
 }
 @keyframes type-line { 0%, 2% { max-width: 0; } 10%, 100% { max-width: 20em; } }
 
