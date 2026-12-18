@@ -22,7 +22,7 @@ affiches) font foi. Les lire avant de changer la structure ou le ton du site.
   mur devient un lien, le menu la liste, et la transition entre les deux marche d'elle-même.
 - **Écrans des parcours** : ils se composent avec les classes `in-N`, `out-N`, `press-N` et `tick-N` (N de 1 à 10,
   le moment de la boucle de 12 s, `vitrine.css`) ; `stack` superpose deux états. Sans mouvement, l'écran montre sa
-  fin : il doit se suffire à lui-même. Une même balise ne porte qu'une de ces classes (une seule animation).
+  fin : il doit se suffire à lui-même. Une même balise ne porte qu’une de ces classes (une seule animation, vérifié par `npm test`).
 - Style : 2 espaces, 120 caractères au plus par ligne, pas de ligne vide en fin de fichier.
 - Dépendances : la version la plus récente datant d'au moins deux semaines, figée dans `package.json`.
 

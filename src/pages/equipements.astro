@@ -1,0 +1,142 @@
+---
+import Base from "../layouts/Base.astro"
+import Journey from "../components/Journey.astro"
+import MoreSections from "../components/MoreSections.astro"
+import SheetHero from "../components/SheetHero.astro"
+
+// Every sentence and every screen follows the app (config/catalogue.yml and its texts, the equipment page and its tabs,
+// ADR 0016, 0026 and 0028): read them again against the code before changing them.
+const description = "La piscine, le chauffe-eau, le lave-vaisselle : l’entretien proposé tout prêt, ce qui est bon " +
+  "à savoir, et les échanges du foyer, au même endroit."
+---
+<Base title="Équipements : l’entretien de la maison, et son mode d’emploi | Easy Home" description={description}>
+  <SheetHero section="equipment">
+    <Fragment slot="title">Le mode d’emploi de chacun.</Fragment>
+    La piscine, le chauffe-eau, le lave-vaisselle&nbsp;: ce qu’il faut faire, quand, et comment. Même quand celui qui
+    sait n’est pas là.
+  </SheetHero>
+
+  <Journey id="j1" step="1. Ajouter" title="L’entretien, déjà prêt." screen="j-kind">
+    <p>
+      Choisis son type&nbsp;: pour la piscine, le chauffe-eau ou le lave-vaisselle, l’app propose les tâches
+      d’entretien, avec leur rythme et leur «&nbsp;Comment faire&nbsp;». Coche celles qui servent&nbsp;; tout reste
+      modifiable ensuite.
+    </p>
+    <ol role="list">
+      <li>Choisis le type, nomme-le si tu veux, ajoute-le.</li>
+      <li>Coche les tâches d’entretien qui servent.</li>
+      <li>Ajoute-les d’un geste, ou plus tard.</li>
+    </ol>
+    <Fragment slot="screen">
+      <div class="bar">Ajouter un équipement</div>
+      <div class="card">
+        <span class="kinds">
+          <span>Piscine</span>
+          <span class="stack press-1">
+            <span class="out-2">Lave-vaisselle</span><span class="in-2 on">Lave-vaisselle</span>
+          </span>
+          <span>Chauffe-eau</span><span>Climatisation</span><span>Lave-linge</span><span>Voiture</span>
+          <span>Autre</span>
+        </span>
+      </div>
+      <div class="actions out-4"><span class="chip press-3">Ajouter l’équipement</span></div>
+      <div class="drawer in-4">
+        <h4>Ajouter des tâches d’entretien&nbsp;?</h4>
+        <p class="hint">Coche celles qui servent pour «&nbsp;Lave-vaisselle&nbsp;».</p>
+        <p class="task">
+          <span class="box"><i class="tick-5">✓</i></span>Nettoyer le filtre<small>Tous les mois</small>
+        </p>
+        <p class="task">
+          <span class="box"><i class="tick-6">✓</i></span>Remettre du sel<small>Quand il le faut</small>
+        </p>
+        <p class="task">
+          <span class="box"></span>Remettre du liquide de rinçage<small>Quand il le faut</small>
+        </p>
+        <span class="chip press-7">Ajouter les tâches cochées</span>
+      </div>
+      <p class="toast in-8">2 tâches d’entretien ajoutées.</p>
+    </Fragment>
+  </Journey>
+
+  <div class="journey-band" style="--band: #8fd0ef">
+    <Journey id="j2" step="2. Savoir" title="Tout ce qu’on sait de lui." screen="j-equipment" flip>
+      <p>
+        Sa fiche rassemble l’entretien, ce qui est bon à savoir (la référence du filtre, la fin de garantie), ses
+        photos, et les échanges du foyer, photo à l’appui. Son historique dit quand le filtre a été nettoyé.
+      </p>
+      <ol role="list">
+        <li>Note ce qui est bon à savoir.</li>
+        <li>Prends en photo la plaque, le filtre.</li>
+        <li>Échange avec le foyer, sous l’équipement.</li>
+      </ol>
+      <Fragment slot="screen">
+        <div class="head" data-ink="sky"><strong>Lave-vaisselle</strong></div>
+        <p class="tabs">
+          <span class="stack"><span class="out-3 on">Entretien</span><span class="in-3">Entretien</span></span>
+          <span>Photos</span>
+          <span class="stack press-2"><span class="out-3">Échanges</span><span class="in-3 on">Échanges</span></span>
+          <span>Historique</span>
+        </p>
+        <div class="panels">
+          <div class="out-3">
+            <div class="card">
+              <h4>Tâches</h4>
+              <p class="task">Nettoyer le filtre<small>Tous les mois</small></p>
+              <p class="task">Remettre du sel<small>Quand il le faut</small></p>
+            </div>
+            <div class="card">
+              <h4>À savoir</h4>
+              <p class="note">Filtre&nbsp;: réf. sur la notice, dans le tiroir. Garantie jusqu’en mars 2028.</p>
+            </div>
+          </div>
+          <div class="card in-3">
+            <h4>Échanges</h4>
+            <p class="comment">
+              <b>Léa</b><small>il y a 2 h</small>
+              Le voyant sel est allumé, j’en ai remis. Il reste un demi-paquet.
+            </p>
+            <p class="comment in-5">
+              <b>Toi</b><small>à l’instant</small>
+              Merci&nbsp;! Je le mets aux courses.
+            </p>
+          </div>
+        </div>
+      </Fragment>
+    </Journey>
+  </div>
+
+  <section class="band wrap faq" id="questions" aria-labelledby="faq-titre">
+    <h2 id="faq-titre">Questions sur les Équipements.</h2>
+    <details>
+      <summary>Quels équipements ont leurs tâches toutes prêtes&nbsp;?</summary>
+      <div>
+        <p>
+          La piscine (le pH et le chlore, les skimmers, le contre-lavage, l’hiver austral, la saison cyclonique), le
+          chauffe-eau (le groupe de sécurité, l’anode) et le lave-vaisselle (le filtre, le sel, le liquide de rinçage).
+        </p>
+        <p>
+          Pour la climatisation, le lave-linge, la voiture ou un équipement à toi, tu écris les tâches&nbsp;: elles
+          marchent de la même façon.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Les tâches proposées sont modifiables&nbsp;?</summary>
+      <div>
+        <p>Oui&nbsp;: une fois ajoutées, ce sont les tiennes. Le rythme, le rappel, le «&nbsp;Comment faire&nbsp;».</p>
+      </div>
+    </details>
+    <details>
+      <summary>Elle pilote mes appareils&nbsp;?</summary>
+      <div>
+        <p>Non. Easy Home ne se connecte à aucun appareil&nbsp;: elle retient ce qu’il faut faire, et comment.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Et si je supprime un équipement&nbsp;?</summary>
+      <div><p>Ses tâches, leur historique et ses photos partent avec lui. L’app te le demande avant.</p></div>
+    </details>
+  </section>
+
+  <MoreSections current="equipment" />
+</Base>

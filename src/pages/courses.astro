@@ -1,0 +1,151 @@
+---
+import Base from "../layouts/Base.astro"
+import Journey from "../components/Journey.astro"
+import MoreSections from "../components/MoreSections.astro"
+import SheetHero from "../components/SheetHero.astro"
+
+// Every sentence and every screen follows the app (the shopping list, Shopping::Entry, the stores and aisles, the
+// basket, docs/conception/liste-de-courses.md): read them again against the code before changing them.
+const description = "Une seule liste de courses pour le foyer, à jour chez tous : un nom et Entrée, le magasin et le " +
+  "rayon retenus, et les coches qui partent même sans réseau."
+---
+<Base title="Courses : une liste à jour chez tout le foyer | Easy Home" description={description}>
+  <SheetHero section="shopping">
+    <Fragment slot="title">À jour chez tous.</Fragment>
+    Une seule liste pour le foyer&nbsp;: ce que tu ajoutes, les autres le voient aussitôt, et celui qui passe au
+    magasin coche. Plus de «&nbsp;tu as pris le lait&nbsp;?&nbsp;».
+  </SheetHero>
+
+  <Journey id="j1" step="1. Noter" title="Un nom, Entrée." screen="j-list">
+    <p>
+      Tape un article, Entrée&nbsp;: il est dans la liste, et tout le foyer le voit aussitôt. La quantité se lit dans
+      ce que tu tapes («&nbsp;lait x2&nbsp;», «&nbsp;500&nbsp;g de riz&nbsp;»), et ce que le foyer a déjà acheté est
+      proposé dès la 2<sup>e</sup> lettre, rangé dans son magasin et son rayon.
+    </p>
+    <ol role="list">
+      <li>Tape «&nbsp;lait x2&nbsp;», Entrée.</li>
+      <li>Commence «&nbsp;yaourts&nbsp;»&nbsp;: l’app le propose, touche-le.</li>
+      <li>Chacun est rangé là où le foyer l’achète d’habitude.</li>
+    </ol>
+    <Fragment slot="screen">
+      <div class="bar">Courses</div>
+      <p class="stores"><span class="on">Tout</span><span>Supermarché</span><span>Pharmacie</span></p>
+      <div class="input">
+        <span class="stack">
+          <span class="out-3"><span class="typed">lait x2</span></span>
+          <span class="placeholder in-3">Ajouter un article…</span>
+        </span>
+      </div>
+      <div class="out-6">
+        <p class="suggest in-4"><b>Yaourts</b><small>Supermarché · Frais</small></p>
+      </div>
+      <div class="card">
+        <h4>Supermarché</h4>
+        <small class="aisle">Frais</small>
+        <p class="item in-3"><span class="box"></span>Lait<small>2</small></p>
+        <p class="item in-6"><span class="box"></span>Yaourts</p>
+        <p class="item"><span class="box"></span>Beurre<small>ajouté par Léa</small></p>
+        <small class="aisle">Épicerie</small>
+        <p class="item"><span class="box"></span>Riz<small>500 g</small></p>
+      </div>
+      <div class="card">
+        <h4>N’importe où</h4>
+        <p class="item"><span class="box"></span>Piles AA</p>
+      </div>
+    </Fragment>
+  </Journey>
+
+  <div class="journey-band" style="--band: #ff7cc4">
+    <Journey id="j2" step="2. Acheter" title="Au magasin, même sans réseau." screen="j-basket" flip>
+      <p>
+        Choisis le magasin&nbsp;: la liste n’en montre que les articles, et ceux qu’on trouve n’importe où. Ce que tu
+        coches passe dans le panier&nbsp;; sans réseau au fond du magasin, les coches partent à son retour. Puis
+        «&nbsp;Vider le panier&nbsp;».
+      </p>
+      <ol role="list">
+        <li>Touche le magasin où tu es.</li>
+        <li>Coche ce que tu prends.</li>
+        <li>À la caisse, vide le panier.</li>
+      </ol>
+      <Fragment slot="screen">
+        <div class="bar">Courses</div>
+        <p class="stores">
+          <span class="stack"><span class="out-2 on">Tout</span><span class="in-2">Tout</span></span>
+          <span class="stack press-1">
+            <span class="out-2">Supermarché</span><span class="in-2 on">Supermarché</span>
+          </span>
+          <span>Pharmacie</span>
+        </p>
+        <div class="card">
+          <h4>Supermarché</h4>
+          <p class="item out-4"><span class="box"></span>Lait<small>2</small></p>
+          <p class="item out-5"><span class="box"></span>Yaourts</p>
+          <p class="item"><span class="box"></span>Beurre</p>
+          <h4>N’importe où</h4>
+          <p class="item out-6"><span class="box"></span>Piles AA</p>
+        </div>
+        <div class="out-7"><p class="offline in-4">Pas de réseau&nbsp;: 3 coches partiront à son retour</p></div>
+        <div class="out-9">
+          <div class="card basket in-4">
+            <h4>Dans le panier</h4>
+            <p class="item in-4"><span class="box"><i>✓</i></span><s>Lait</s></p>
+            <p class="item in-5"><span class="box"><i>✓</i></span><s>Yaourts</s></p>
+            <p class="item in-6"><span class="box"><i>✓</i></span><s>Piles AA</s></p>
+            <span class="chip small press-8">Vider le panier</span>
+          </div>
+        </div>
+        <p class="toast in-9">3 articles retirés de la liste.<u>Annuler</u></p>
+      </Fragment>
+    </Journey>
+  </div>
+
+  <section class="band wrap faq" id="questions" aria-labelledby="faq-titre">
+    <h2 id="faq-titre">Questions sur les Courses.</h2>
+    <details>
+      <summary>Il faut choisir un magasin à chaque article&nbsp;?</summary>
+      <div>
+        <p>
+          Non. L’app retient le dernier magasin et le dernier rayon de chaque article&nbsp;: tu ne le ranges qu’une
+          fois. Sans magasin, il va dans «&nbsp;N’importe où&nbsp;», qui s’affiche avec tous les magasins.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Et si deux personnes ajoutent le lait&nbsp;?</summary>
+      <div>
+        <p>
+          Il n’y a qu’une ligne&nbsp;: l’app reconnaît «&nbsp;Lait&nbsp;» et «&nbsp;lait&nbsp;», «&nbsp;Œufs&nbsp;» et
+          «&nbsp;oeuf&nbsp;». Une faute de frappe est seulement proposée, jamais fusionnée d’office.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>On peut y envoyer une recette&nbsp;?</summary>
+      <div>
+        <p>
+          Oui&nbsp;: depuis la <a href="/cuisine/">Cuisine</a>, les ingrédients qui manquent, d’un geste. Et depuis la
+          fiche d’une tâche, ce qu’il faut pour la faire&nbsp;: le sel du lave-vaisselle, par exemple.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Un invité peut s’en servir&nbsp;?</summary>
+      <div>
+        <p>
+          Si tu lui ouvres la liste&nbsp;: il la voit, ajoute et coche pendant son séjour, sans gérer les magasins.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Elle garde l’historique de mes courses&nbsp;?</summary>
+      <div>
+        <p>
+          Non. Elle compte seulement combien de fois chaque article a été acheté, pour proposer d’abord les plus
+          courants.
+        </p>
+      </div>
+    </details>
+  </section>
+
+  <MoreSections current="shopping" />
+</Base>

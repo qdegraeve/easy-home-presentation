@@ -19,9 +19,18 @@ export const sections: Section[] = [
     key: "plants", title: "Plantes", ink: "green", drawing: "monstera", short: "L’arrosage, au bon moment.",
     page: "/plantes/"
   },
-  { key: "house", title: "Maison", ink: "lilac", drawing: "house", short: "Tout le monde participe." },
-  { key: "shopping", title: "Courses", ink: "pink", drawing: "cart", short: "À jour chez tous." },
-  { key: "equipment", title: "Équipements", ink: "sky", drawing: "wrench", short: "Le mode d’emploi de chacun." },
+  {
+    key: "house", title: "Maison", ink: "lilac", drawing: "house", short: "Tout le monde participe.",
+    page: "/maison/"
+  },
+  {
+    key: "shopping", title: "Courses", ink: "pink", drawing: "cart", short: "À jour chez tous.",
+    page: "/courses/"
+  },
+  {
+    key: "equipment", title: "Équipements", ink: "sky", drawing: "wrench", short: "Le mode d’emploi de chacun.",
+    page: "/equipements/"
+  },
   {
     key: "kitchen", title: "Cuisine", ink: "coral", drawing: "pot", short: "Les recettes qu’on refait.",
     page: "/cuisine/"
