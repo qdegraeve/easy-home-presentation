@@ -1,0 +1,117 @@
+---
+import Base from "../layouts/Base.astro"
+import Journey from "../components/Journey.astro"
+import MoreSections from "../components/MoreSections.astro"
+import SheetHero from "../components/SheetHero.astro"
+
+// Every sentence and every screen follows the app (the useful addresses, the place search, ContactPolicy, ADR 0029,
+// 0030 and 0033): read them again against the code before changing them.
+const description = "Le médecin, le plombier, la pizzeria du coin : le numéro, l’adresse et le menu à un geste, " +
+  "pour tout le foyer."
+---
+<Base title="Adresses : le carnet du foyer, un geste pour appeler | Easy Home" description={description}>
+  <SheetHero section="addresses">
+    <Fragment slot="title">Un geste pour appeler.</Fragment>
+    Le médecin, le plombier, la pizzeria du coin&nbsp;: le numéro, l’adresse et le menu, au même endroit pour tout le
+    foyer. Plus besoin de demander «&nbsp;c’était quoi, déjà, le numéro du plombier&nbsp;?&nbsp;».
+  </SheetHero>
+
+  <Journey id="j1" step="1. Ajouter" title="Tape le nom, c’est rempli." screen="j-contact">
+    <p>
+      «&nbsp;Retrouver l’adresse&nbsp;»&nbsp;: tape le nom, choisis le bon lieu, et l’app remplit le téléphone,
+      l’adresse et le site, et devine la catégorie (santé, dépannage, restos…). Tu relis, et c’est dans le carnet.
+      Tu peux aussi tout remplir toi-même.
+    </p>
+    <ol role="list">
+      <li>Tape le nom du lieu.</li>
+      <li>Choisis-le dans les lieux trouvés.</li>
+      <li>Relis, puis ajoute l’adresse.</li>
+    </ol>
+    <Fragment slot="screen">
+      <div class="bar">Ajouter une adresse</div>
+      <div class="card">
+        <div class="field"><small>Retrouver l’adresse</small><span class="typed">pizzeria du port</span></div>
+      </div>
+      <div class="out-4">
+        <div class="in-2">
+          <p class="suggest press-3"><b>Pizzeria du Port</b><small>12 quai des Pêcheurs</small></p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="field in-4"><small>Nom</small>Pizzeria du Port</div>
+        <div class="field in-4"><small>Catégorie</small>Restos</div>
+        <div class="field in-5"><small>Téléphone</small>01 23 45 67 89</div>
+        <div class="field in-5"><small>Adresse</small>12 quai des Pêcheurs</div>
+        <div class="field in-6"><small>Lien</small>pizzeria-du-port.example</div>
+      </div>
+      <div class="actions"><span class="chip press-7">Ajouter l’adresse</span></div>
+      <p class="toast in-8">Adresse «&nbsp;Pizzeria du Port&nbsp;» ajoutée.</p>
+    </Fragment>
+  </Journey>
+
+  <div class="journey-band" style="--band: #ff8a3d">
+    <Journey id="j2" step="2. Appeler" title="Le bon numéro, tout de suite." screen="j-contacts" flip>
+      <p>
+        Tes favoris en tête, puis une recherche&nbsp;: «&nbsp;médecin&nbsp;», «&nbsp;pizza&nbsp;»,
+        «&nbsp;plombier&nbsp;». Chaque adresse a ses gestes&nbsp;: «&nbsp;Appeler&nbsp;», «&nbsp;Y aller&nbsp;» (le plan
+        s’ouvre sur ton téléphone), «&nbsp;Menu&nbsp;» ou «&nbsp;Site&nbsp;».
+      </p>
+      <ol role="list">
+        <li>Cherche «&nbsp;plombier&nbsp;».</li>
+        <li>Touche «&nbsp;Appeler&nbsp;».</li>
+        <li>Note ce qui est bon à savoir, pour la prochaine fois.</li>
+      </ol>
+      <Fragment slot="screen">
+        <div class="bar">Adresses</div>
+        <div class="search"><span class="typed">plombier</span></div>
+        <div class="panels">
+          <div class="card out-3">
+            <h4>Favoris</h4>
+            <p class="contact"><b>Dr Martin</b><small>Santé</small></p>
+            <p class="contact"><b>Pizzeria du Port</b><small>Restos</small></p>
+          </div>
+          <div class="card in-3">
+            <p class="contact"><b>Plomberie Léger</b><small>Dépannage</small></p>
+            <p class="note">À savoir&nbsp;: demander Marc, il connaît la maison.</p>
+            <p class="gestures">
+              <span class="chip small press-5">Appeler</span><span class="chip small">Y aller</span>
+            </p>
+          </div>
+        </div>
+      </Fragment>
+    </Journey>
+  </div>
+
+  <section class="band wrap faq" id="questions" aria-labelledby="faq-titre">
+    <h2 id="faq-titre">Questions sur les Adresses.</h2>
+    <details>
+      <summary>D’où viennent le téléphone et le site&nbsp;?</summary>
+      <div>
+        <p>
+          De Google, quand tu cherches un lieu&nbsp;: il reçoit ce que tu tapes et, pour chercher autour de chez toi,
+          la position de la maison. Si la recherche ne répond pas, tu remplis l’adresse toi-même.
+        </p>
+        <p><span class="todo">Recherche Google&nbsp;: clé à créer, régions couvertes à décider</span></p>
+      </div>
+    </details>
+    <details>
+      <summary>«&nbsp;Y aller&nbsp;» ouvre quoi&nbsp;?</summary>
+      <div><p>Google Maps, sur l’adresse&nbsp;: l’app de plans de ton téléphone si elle est installée.</p></div>
+    </details>
+    <details>
+      <summary>Je fais partie de plusieurs foyers&nbsp;?</summary>
+      <div>
+        <p>
+          Tu vois les adresses de tous tes foyers au même endroit, chacune avec le nom de son foyer, et un filtre par
+          foyer.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Un invité les voit&nbsp;?</summary>
+      <div><p>Non&nbsp;: les adresses sont celles des membres du foyer.</p></div>
+    </details>
+  </section>
+
+  <MoreSections current="addresses" />
+</Base>
