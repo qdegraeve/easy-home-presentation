@@ -1,0 +1,107 @@
+---
+import Base from "../layouts/Base.astro"
+import Drawing from "../components/Drawing.astro"
+import Pandora from "../components/Pandora.astro"
+import Wall from "../components/Wall.astro"
+
+const description = "Tâches et rappels, courses, recettes, codes, adresses : tout ce que sait ta maison, " +
+  "au même endroit et partagé avec ton foyer."
+---
+<Base
+  title="Easy Home : tout ce que sait ta maison, au même endroit"
+  description={description}
+>
+  <Wall />
+  <Pandora />
+
+  <section class="band" id="pour-qui" aria-labelledby="pour-qui-titre">
+    <div class="wrap">
+      <h2 id="pour-qui-titre">Chacun voit ce qui le&nbsp;concerne.</h2>
+      <p class="lead">Tu invites qui tu veux, et tu choisis ce que chacun peut voir ou faire. Rien d’autre ne sort.</p>
+    </div>
+    <ul class="people" role="list">
+      <li class="poster" data-ink="yellow">
+        <Drawing name="house" />
+        <h3>Le foyer</h3>
+        <p>Toute la maison&nbsp;: les tâches, les courses, les recettes, les codes.</p>
+      </li>
+      <li class="poster" data-ink="green">
+        <Drawing name="leaf" />
+        <h3>Le jardinier, l’aide à domicile</h3>
+        <p>Seulement ce que tu lui ouvres, le jardin ou la piscine, avec le «&nbsp;Comment faire&nbsp;».</p>
+      </li>
+      <li class="poster" data-ink="sky">
+        <Drawing name="cat" />
+        <h3>Le voisin qui garde le chat</h3>
+        <p>Ce qu’il faut pour les vacances, à cocher ou en lecture seule.</p>
+      </li>
+      <li class="poster" data-ink="lilac">
+        <Drawing name="note" />
+        <h3>Tes locataires <span class="soon">Bientôt</span></h3>
+        <p>Le livret d’accueil de la maison, toujours à jour.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="band wrap" id="fonctionnement" aria-labelledby="fonctionnement-titre">
+    <h2 id="fonctionnement-titre">Pour commencer.</h2>
+    <ol class="steps" role="list">
+      <li>
+        <span class="number" aria-hidden="true">1</span>
+        <h3>Décris ta maison</h3>
+        <p>Tes équipements, tes plantes, tes poubelles. L’app te propose les tâches qui vont avec.</p>
+      </li>
+      <li>
+        <span class="number" aria-hidden="true">2</span>
+        <h3>Invite ton foyer</h3>
+        <p>
+          Une adresse e-mail suffit&nbsp;: l’app envoie le lien. Chacun voit la même maison, et ce qui est fait est fait
+          pour tout le monde.
+        </p>
+      </li>
+      <li>
+        <span class="number" aria-hidden="true">3</span>
+        <h3>Oublie</h3>
+        <p>L’app te prévient au bon moment, et garde la trace de qui a fait quoi.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="band wrap faq" id="questions" aria-labelledby="faq-titre">
+    <h2 id="faq-titre">Les questions qu’on nous pose.</h2>
+    <details>
+      <summary>C’est combien&nbsp;?</summary>
+      <div><p><span class="todo">À décider</span></p></div>
+    </details>
+    <details>
+      <summary>Ça marche sur quoi&nbsp;?</summary>
+      <div>
+        <p>Dans le navigateur, sur téléphone comme sur ordinateur. Les rappels arrivent sur l’app Android.</p>
+        <p><span class="todo">iPhone et notifications dans le navigateur&nbsp;: à décider</span></p>
+      </div>
+    </details>
+    <details>
+      <summary>Tout le monde doit installer l’app&nbsp;?</summary>
+      <div>
+        <p>
+          Non&nbsp;: un navigateur suffit pour voir la maison et cocher. Pour recevoir les rappels, il faut l’app
+          Android.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Il y a de l’IA&nbsp;?</summary>
+      <div>
+        <p>
+          Pour les plantes&nbsp;: une photo, et l’IA propose l’espèce, l’état et quoi faire. Tu valides avant que ça
+          devienne une tâche. Le reste de l’app s’en passe.
+        </p>
+        <p><span class="todo">Qui y a accès à l’ouverture&nbsp;: à décider</span></p>
+      </div>
+    </details>
+    <details>
+      <summary>C’est de la domotique&nbsp;?</summary>
+      <div><p>Non. Easy Home ne pilote aucun appareil&nbsp;: elle retient ce qu’il faut faire, et comment.</p></div>
+    </details>
+  </section>
+</Base>

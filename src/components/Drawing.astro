@@ -1,0 +1,16 @@
+---
+// A drawing copied from the app (app/assets/images/drawings), printed twice: the ghost is the riso second pass.
+const drawings = import.meta.glob<string>("../drawings/*.svg", { query: "?raw", import: "default", eager: true })
+
+interface Props {
+  name: string
+}
+
+const source = drawings[`../drawings/${Astro.props.name}.svg`]
+if (!source) throw new Error(`Unknown drawing: ${Astro.props.name}`)
+const paths = source.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>[\s\S]*$/, "").trim()
+---
+<div class="drawing">
+  <svg class="ghost" viewBox="0 0 200 200" aria-hidden="true" set:html={paths} />
+  <svg viewBox="0 0 200 200" aria-hidden="true" set:html={paths} />
+</div>
