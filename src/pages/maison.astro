@@ -32,7 +32,9 @@ const description = "Les poubelles, le ménage, ce qui revient : chaque tâche a
         <strong>Sortir la poubelle jaune</strong>
       </div>
       <div class="card">
-        <p class="row"><small>Échéance</small><b>aujourd’hui</b></p>
+        <p class="row stack">
+          <span class="out-5">Prochaine fois&nbsp;: aujourd’hui</span><b class="in-5">Fait aujourd’hui</b>
+        </p>
         <p class="row"><small>Rappel le jour même à 19 h</small></p>
       </div>
       <div class="card in-2">
@@ -42,46 +44,38 @@ const description = "Les poubelles, le ménage, ce qui revient : chaque tâche a
       </div>
       <div class="card">
         <h4>Ses 3 derniers passages</h4>
-        <p class="pass stack"><span class="out-5">—</span><span class="in-5">Aujourd’hui · par toi · à temps</span></p>
-        <p class="pass">Mar. 8 déc. · par Léa · à temps</p>
-        <p class="pass">Mar. 24 nov. · par Tom · 1 jour de retard</p>
+        <p class="pass in-5">ven. 18 déc. · par toi · à temps</p>
+        <p class="pass">mar. 8 déc. · par Léa · à temps</p>
+        <p class="pass">mar. 24 nov. · par Tom · 1 jour de retard</p>
       </div>
-      <div class="actions"><span class="chip press-4">Fait</span></div>
+      <div class="actions out-5"><span class="chip press-4">Fait</span></div>
     </Fragment>
   </Journey>
 
   <div class="journey-band" style="--band: #c9bdf0">
     <Journey id="j2" step="2. Retrouver" title="Qui l’a fait, et quand." screen="j-history" flip>
       <p>
-        L’historique garde tout&nbsp;: ce qui est fait, par qui, à temps ou en retard, et ce qui ne l’est pas.
-        Oublié de cocher&nbsp;? «&nbsp;Je l’ai fait&nbsp;», et tu dis quel jour.
+        L’historique garde, pour chaque tâche, la dernière fois et qui l’a faite, et signale celles qui sont souvent
+        en retard. Sa fiche montre ses derniers passages. Une poubelle oubliée de cocher&nbsp;? «&nbsp;Je l’ai
+        fait&nbsp;» depuis sa fiche, et tu dis quel jour.
       </p>
       <ol role="list">
         <li>Cherche une tâche, un équipement, une plante.</li>
-        <li>Vois ses passages, et qui les a faits.</li>
-        <li>Rattrape un oubli&nbsp;: «&nbsp;Je l’ai fait&nbsp;».</li>
+        <li>Vois la dernière fois, et par qui.</li>
+        <li>Ouvre sa fiche pour ses derniers passages.</li>
       </ol>
       <Fragment slot="screen">
         <div class="bar">Historique</div>
         <div class="search"><span class="typed">poubelle</span></div>
         <div class="card">
+          <p class="entry"><b>Sortir la poubelle jaune</b><small>Fait le 8 déc. par Léa</small></p>
           <p class="entry">
-            <b>Sortir la poubelle jaune</b>
-            <small>Fait le 8 déc. · par Léa · à temps</small>
+            <b>Rentrer la poubelle jaune</b><small>Fait le 9 déc. par Tom</small>
+            <span class="tag late">souvent en retard</span>
           </p>
-          <p class="entry">
-            <b>Rentrer la poubelle jaune</b>
-            <small class="stack">
-              <span class="out-5">Non fait, prévu le 9 déc.</span><span class="in-5">Fait le 9 déc. · par toi</span>
-            </small>
-            <span class="act out-4"><span class="chip small press-3">Je l’ai fait</span></span>
-          </p>
-          <p class="entry">
-            <b>Sortir la poubelle grise</b>
-            <small>Fait hier · par Tom · à temps</small>
-          </p>
+          <p class="entry"><b>Sortir les encombrants</b><small>Jamais fait</small></p>
+          <p class="entry out-2"><b>Nettoyer le filtre</b><small>Lave-vaisselle · Fait hier par toi</small></p>
         </div>
-        <p class="toast in-6">Rentrer la poubelle jaune noté.</p>
       </Fragment>
     </Journey>
   </div>
@@ -92,8 +86,9 @@ const description = "Les poubelles, le ménage, ce qui revient : chaque tâche a
       <summary>Il faut tout écrire soi-même&nbsp;?</summary>
       <div>
         <p>
-          Les poubelles sont proposées toutes prêtes&nbsp;: la jaune, la grise, les rentrer, les encombrants, avec leur
-          rythme et leur rappel. Tu les ajustes à ta commune.
+          Les poubelles sont proposées toutes prêtes&nbsp;: sortir la jaune et la grise, avec leur rythme et leur rappel
+          la veille de la collecte&nbsp;; rentrer la jaune&nbsp;; les encombrants, une fois. Tu les ajustes à ta
+          commune.
         </p>
       </div>
     </details>
@@ -125,8 +120,13 @@ const description = "Les poubelles, le ménage, ce qui revient : chaque tâche a
       </div>
     </details>
     <details>
-      <summary>Et si quelqu’un quitte le foyer&nbsp;?</summary>
-      <div><p>Ce qu’il a fait reste dans l’historique, sans son nom&nbsp;: «&nbsp;par un ancien membre&nbsp;».</p></div>
+      <summary>Et si quelqu’un supprime son compte&nbsp;?</summary>
+      <div>
+        <p>
+          Ce qu’il a fait reste dans l’historique, sans son nom&nbsp;: «&nbsp;par un ancien membre&nbsp;». S’il quitte
+          seulement le foyer, son nom reste.
+        </p>
+      </div>
     </details>
   </section>
 

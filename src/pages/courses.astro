@@ -7,7 +7,7 @@ import SheetHero from "../components/SheetHero.astro"
 // Every sentence and every screen follows the app (the shopping list, Shopping::Entry, the stores and aisles, the
 // basket, docs/conception/liste-de-courses.md): read them again against the code before changing them.
 const description = "Une seule liste de courses pour le foyer, à jour chez tous : un nom et Entrée, le magasin et le " +
-  "rayon retenus, et les coches qui partent même sans réseau."
+  "rayon retenus, et des coches gardées jusqu’au retour du réseau."
 ---
 <Base title="Courses : une liste à jour chez tout le foyer | Easy Home" description={description}>
   <SheetHero section="shopping">
@@ -42,9 +42,9 @@ const description = "Une seule liste de courses pour le foyer, à jour chez tous
       <div class="card">
         <h4>Supermarché</h4>
         <small class="aisle">Frais</small>
+        <p class="item"><span class="box"></span>Beurre<small>ajouté par Léa</small></p>
         <p class="item in-3"><span class="box"></span>Lait<small>2</small></p>
         <p class="item in-6"><span class="box"></span>Yaourts</p>
-        <p class="item"><span class="box"></span>Beurre<small>ajouté par Léa</small></p>
         <small class="aisle">Épicerie</small>
         <p class="item"><span class="box"></span>Riz<small>500 g</small></p>
       </div>
@@ -56,19 +56,22 @@ const description = "Une seule liste de courses pour le foyer, à jour chez tous
   </Journey>
 
   <div class="journey-band" style="--band: #ff7cc4">
-    <Journey id="j2" step="2. Acheter" title="Au magasin, même sans réseau." screen="j-basket" flip>
+    <Journey id="j2" step="2. Acheter" title="Au magasin, d’une main." screen="j-basket" flip>
       <p>
         Choisis le magasin&nbsp;: la liste n’en montre que les articles, et ceux qu’on trouve n’importe où. Ce que tu
-        coches passe dans le panier&nbsp;; sans réseau au fond du magasin, les coches partent à son retour. Puis
-        «&nbsp;Vider le panier&nbsp;».
+        coches passe dans le panier. Sans réseau au fond du magasin, tes coches sont gardées et partent à son retour.
+        À la caisse, «&nbsp;Vider le panier&nbsp;».
       </p>
       <ol role="list">
         <li>Touche le magasin où tu es.</li>
-        <li>Coche ce que tu prends.</li>
+        <li>Coche ce que tu prends&nbsp;: c’est dans le panier.</li>
         <li>À la caisse, vide le panier.</li>
       </ol>
       <Fragment slot="screen">
-        <div class="bar">Courses</div>
+        <div class="bar">
+          Courses
+          <span class="chip small press-7">Panier<span class="count in-6">3</span></span>
+        </div>
         <p class="stores">
           <span class="stack"><span class="out-2 on">Tout</span><span class="in-2">Tout</span></span>
           <span class="stack press-1">
@@ -78,23 +81,23 @@ const description = "Une seule liste de courses pour le foyer, à jour chez tous
         </p>
         <div class="card">
           <h4>Supermarché</h4>
-          <p class="item out-4"><span class="box"></span>Lait<small>2</small></p>
-          <p class="item out-5"><span class="box"></span>Yaourts</p>
           <p class="item"><span class="box"></span>Beurre</p>
-          <h4>N’importe où</h4>
-          <p class="item out-6"><span class="box"></span>Piles AA</p>
+          <div class="out-4">
+            <p class="item"><span class="box"><i class="tick-3">✓</i></span>Lait<small>2</small></p>
+          </div>
+          <div class="out-5"><p class="item"><span class="box"><i class="tick-4">✓</i></span>Yaourts</p></div>
+          <div class="out-6"><p class="item"><span class="box"><i class="tick-5">✓</i></span>Œufs</p></div>
         </div>
-        <div class="out-7"><p class="offline in-4">Pas de réseau&nbsp;: 3 coches partiront à son retour</p></div>
-        <div class="out-9">
-          <div class="card basket in-4">
+        <div class="out-10">
+          <div class="drawer in-8">
             <h4>Dans le panier</h4>
-            <p class="item in-4"><span class="box"><i>✓</i></span><s>Lait</s></p>
-            <p class="item in-5"><span class="box"><i>✓</i></span><s>Yaourts</s></p>
-            <p class="item in-6"><span class="box"><i>✓</i></span><s>Piles AA</s></p>
-            <span class="chip small press-8">Vider le panier</span>
+            <p class="item"><s>Lait</s><small>2</small></p>
+            <p class="item"><s>Yaourts</s></p>
+            <p class="item"><s>Œufs</s></p>
+            <span class="chip small press-9">Vider le panier</span>
           </div>
         </div>
-        <p class="toast in-9">3 articles retirés de la liste.<u>Annuler</u></p>
+        <p class="toast in-10">3 articles retirés de la liste.<u>Annuler</u></p>
       </Fragment>
     </Journey>
   </div>
