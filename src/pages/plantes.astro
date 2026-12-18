@@ -1,0 +1,202 @@
+---
+import Base from "../layouts/Base.astro"
+import Journey from "../components/Journey.astro"
+import MoreSections from "../components/MoreSections.astro"
+import Drawing from "../components/Drawing.astro"
+import SheetHero from "../components/SheetHero.astro"
+
+// Every sentence and every screen follows the app (the plant form, the waterings, Plants::RecordRain, the analysis and
+// PlantAnalyzer, ADR 0008 and 0015): read them again against the code before changing them.
+const description = "Chaque plante son arrosage, la pluie qui compte, et une photo pour savoir comment elle va : " +
+  "l’IA propose, tu valides."
+---
+<Base title="Plantes : l’arrosage au bon moment, et la pluie qui compte | Easy Home" description={description}>
+  <SheetHero section="plants">
+    <Fragment slot="title">L’arrosage, au bon moment.</Fragment>
+    Chacune son rythme, la pluie qui compte, et une photo quand une feuille jaunit&nbsp;: plus de plante oubliée sur
+    la terrasse, ni noyée par deux personnes le même jour.
+  </SheetHero>
+
+  <Journey id="j1" step="1. Ajouter" title="Un nom, une place, un rythme." screen="j-plant">
+    <p>
+      Donne-lui un nom et un emplacement&nbsp;: la terrasse, le salon. Dehors, à découvert&nbsp;? Coche «&nbsp;reçoit
+      la pluie&nbsp;». Choisis l’arrosage, tous les 4 jours par exemple. La photo est facultative&nbsp;: si l’analyse
+      est ouverte sur ton compte, elle part aussitôt pour trouver l’espèce et l’arrosage.
+    </p>
+    <ol role="list">
+      <li>Donne-lui un nom et un emplacement.</li>
+      <li>Prends-la en photo, si tu veux&nbsp;: l’analyse s’en charge.</li>
+      <li>Choisis l’arrosage, puis ajoute la plante.</li>
+    </ol>
+    <Fragment slot="screen">
+      <div class="bar">Ajouter une plante</div>
+      <div class="card">
+        <div class="field"><small>Nom</small><span class="typed">Hibiscus de l’entrée</span></div>
+        <div class="field in-2"><small>Emplacement</small>Terrasse<span class="tag">Reçoit la pluie</span></div>
+        <div class="field in-3">
+          <small>Photo</small><span class="photo" data-ink="green"><Drawing name="monstera" /></span>
+        </div>
+        <div class="field in-4"><small>Arrosage</small>Tous les 4 jours</div>
+      </div>
+      <div class="actions"><span class="chip press-5">Ajouter la plante</span></div>
+      <div class="plant in-6" data-ink="green">
+        <strong>Hibiscus de l’entrée</strong>
+        <span>Prochain arrosage&nbsp;: dans 4 jours</span>
+      </div>
+    </Fragment>
+  </Journey>
+
+  <div class="journey-band" style="--band: #35c781">
+    <Journey id="j2" step="2. Arroser" title="Elle a soif, tu le sais." screen="j-water" flip>
+      <p>
+        L’arrosage se compte depuis la dernière fois. Celles qui ont soif sont sur l’accueil de tout le foyer&nbsp;:
+        tout est coché, décoche celles que tu n’as pas arrosées et valide. Personne ne repasse derrière toi. Dehors,
+        la pluie compte&nbsp;: 10&nbsp;mm ou plus valent un arrosage&nbsp;; de 3 à 10&nbsp;mm, il est reporté d’un
+        jour.
+      </p>
+      <ol role="list">
+        <li>Sur l’accueil&nbsp;: «&nbsp;2 plantes ont soif&nbsp;».</li>
+        <li>Décoche celles que tu n’as pas arrosées, valide.</li>
+        <li>Il a plu&nbsp;? L’app le note chaque soir.</li>
+      </ol>
+      <Fragment slot="screen">
+        <div class="head press-2" data-ink="green">
+          <strong class="stack">
+            <span class="out-7">2 plantes ont soif</span><span class="in-7">Tout le monde a bu</span>
+          </strong>
+        </div>
+        <p class="rain">Pluie hier&nbsp;: elle compte comme un arrosage pour Bougainvillier.</p>
+        <div class="out-7">
+          <div class="drawer in-3">
+            <strong>Arroser 2 plantes</strong>
+            <p class="hint">Décoche celles que tu n’as pas arrosées.</p>
+            <h4>Terrasse</h4>
+            <p class="task">
+              <span>Hibiscus de l’entrée<small>tous les 4 jours · aujourd’hui</small></span>
+              <span class="box"><i>✓</i></span>
+            </p>
+            <h4>Salon</h4>
+            <p class="task">
+              <span>Monstera<small>tous les 7 jours · aujourd’hui</small></span>
+              <span class="box"><i>✓</i></span>
+            </p>
+            <span class="chip press-5">Valider les arrosages cochés</span>
+          </div>
+        </div>
+      </Fragment>
+    </Journey>
+  </div>
+
+  <Journey id="j3" step="3. Comprendre" title={"Une feuille jaunit\u00a0? Une photo."} screen="j-analysis">
+    <p>
+      Choisis ses photos, ajoute une remarque si tu veux («&nbsp;les feuilles du bas jaunissent&nbsp;»), et l’IA propose
+      l’espèce, l’état de la plante, l’arrosage et quoi faire, en privilégiant les soins naturels. Rien ne change
+      sans toi&nbsp;: chaque proposition a son bouton.
+    </p>
+    <ol role="list">
+      <li>Choisis jusqu’à 5 photos, et ta remarque.</li>
+      <li>«&nbsp;Lancer l’analyse&nbsp;»&nbsp;: le résultat arrive en une minute ou deux.</li>
+      <li>Valide ce qui te convient, une proposition à la fois.</li>
+    </ol>
+    <Fragment slot="screen">
+      <div class="bar">Analyse du 18 déc.</div>
+      <div class="card">
+        <p class="row"><span class="tag watch">À surveiller</span></p>
+        <p class="obs">
+          Les feuilles du bas jaunissent&nbsp;: la terre reste humide trop longtemps. Espace un peu les arrosages.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Hibiscus rosa-sinensis</h4>
+        <p class="row">
+          <small>identification probable</small>
+          <span class="chip small press-2 stack">
+            <span class="out-3">Enregistrer l’espèce</span>
+            <span class="in-3">Retenue</span>
+          </span>
+        </p>
+      </div>
+      <div class="card">
+        <h4>Arrosage conseillé&nbsp;: tous les 6 jours</h4>
+        <p class="row">
+          <span class="chip small press-4 stack">
+            <span class="out-5">Appliquer</span>
+            <span class="in-5">Appliqué</span>
+          </span>
+        </p>
+      </div>
+      <div class="card">
+        <h4>Actions conseillées</h4>
+        <p class="row">
+          <span>Retirer les feuilles jaunes · dans 2 j</span>
+          <span class="chip small press-6 stack">
+            <span class="out-7">Ajouter aux tâches</span>
+            <span class="in-7">Ajouté</span>
+          </span>
+        </p>
+      </div>
+    </Fragment>
+  </Journey>
+
+  <section class="band wrap faq" id="questions" aria-labelledby="faq-titre">
+    <h2 id="faq-titre">Questions sur les Plantes.</h2>
+    <details>
+      <summary>Il faut l’IA pour s’en servir&nbsp;?</summary>
+      <div>
+        <p>
+          Non&nbsp;: l’espèce et l’arrosage se règlent à la main. L’analyse est un plus, et elle s’ouvre compte par
+          compte.
+        </p>
+        <p><span class="todo">Qui y a accès à l’ouverture&nbsp;: à décider</span></p>
+      </div>
+    </details>
+    <details>
+      <summary>Qu’est-ce qui part à l’IA&nbsp;?</summary>
+      <div>
+        <p>
+          Les photos choisies et ta remarque, avec ce que l’app sait de la plante (son arrosage) et de son emplacement
+          (exposition, altitude), la date, et la position de la maison à 1&nbsp;km près, pour le climat.
+        </p>
+        <p>
+          Quand tu lances une analyse, et quand tu ajoutes une plante avec sa photo, pour trouver son espèce.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Je peux lui poser une question&nbsp;?</summary>
+      <div>
+        <p>
+          Oui, sous l’analyse, avec une photo si tu veux&nbsp;: «&nbsp;faut-il couper les feuilles jaunes&nbsp;?&nbsp;».
+          La réponse arrive en une minute.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Comment l’app sait qu’il a plu&nbsp;?</summary>
+      <div>
+        <p>
+          Chaque soir à 22&nbsp;h, elle demande la pluie du jour à un service météo public, pour la position de la
+          maison&nbsp;; le lendemain, l’accueil te le dit. Seules les plantes d’un emplacement qui reçoit la pluie sont
+          concernées&nbsp;: celles du salon ne comptent pas sur elle.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Et si je la change de place&nbsp;?</summary>
+      <div>
+        <p>L’app te signale que son analyse est à revoir&nbsp;: la lumière et la pluie ne sont plus les mêmes.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Je garde ses photos&nbsp;?</summary>
+      <div>
+        <p>
+          Oui, chaque plante garde les siennes&nbsp;: tu vois comment elle évolue. Une plante qu’on n’a plus
+          s’archive&nbsp;: les rappels s’arrêtent, l’historique est conservé.
+        </p>
+      </div>
+    </details>
+  </section>
+
+  <MoreSections current="plants" />
+</Base>

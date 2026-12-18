@@ -83,7 +83,7 @@ a.poster:hover .drawing, .poster:has(> a:hover) .drawing { transform: rotate(-6d
 .nav a:not(.btn) { text-decoration: none; white-space: nowrap; }
 .nav a:not(.btn):hover, .nav a[aria-current] { text-decoration: underline; }
 .nav .btn { min-height: 48px; padding: 0 22px; font-size: 17px; }
-.menu { display: none; position: relative; }
+.menu { position: relative; }
 .menu summary { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px;
   border: 2px solid var(--ink); border-radius: 99px; font-weight: 800; cursor: pointer; list-style: none; }
 .menu summary::-webkit-details-marker { display: none; }
@@ -421,7 +421,7 @@ main { overflow-x: clip; }
 .journey .words li { counter-increment: j; display: grid; grid-template-columns: 40px 1fr; padding: 12px 0;
   border-bottom: 2px solid var(--ink); font-weight: 600; }
 .journey .words li::before { content: counter(j); font-weight: 800; }
-.journey-band { background: color-mix(in srgb, #ff7a6b 18%, var(--paper)); }
+.journey-band { background: color-mix(in srgb, var(--band, #ff7a6b) 18%, var(--paper)); }
 
 /* The phone, and the screens of the app inside it, played in a loop while in view. */
 .phone { position: relative; width: 100%; max-width: 360px; justify-self: center; aspect-ratio: 9 / 18.5;
@@ -548,6 +548,206 @@ main { overflow-x: clip; }
 @keyframes slide-in { 0%, 64% { translate: 110% 0; opacity: 1; } 70%, 94% { translate: 0; opacity: 1; }
   98%, 100% { opacity: 0; } }
 
+/* The screens of the other pages share a few words. At moment N of the 12 s loop (N from 1 to 10, every .84 s from
+   1.56 s), a thing comes in (in-N), goes (out-N), is pressed (press-N) or ticked (tick-N); everything starts again at
+   92 %. Without motion, the screen shows its end: what goes is not there. Two things in a stack take the same place. */
+.screen .stack { display: inline-grid; }
+.screen .stack > * { grid-area: 1 / 1; }
+.screen :is(.out-1, .out-2, .out-3, .out-4, .out-5, .out-6, .out-7, .out-8, .out-9, .out-10) { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .screen .in-1 { animation: in-1 12s infinite both; }
+  .screen .out-1 { animation: out-1 12s infinite both; }
+  .screen .press-1 { animation: press-1 12s infinite; }
+  .screen .tick-1 { animation: tick-1 12s infinite both; }
+  .screen .in-2 { animation: in-2 12s infinite both; }
+  .screen .out-2 { animation: out-2 12s infinite both; }
+  .screen .press-2 { animation: press-2 12s infinite; }
+  .screen .tick-2 { animation: tick-2 12s infinite both; }
+  .screen .in-3 { animation: in-3 12s infinite both; }
+  .screen .out-3 { animation: out-3 12s infinite both; }
+  .screen .press-3 { animation: press-3 12s infinite; }
+  .screen .tick-3 { animation: tick-3 12s infinite both; }
+  .screen .in-4 { animation: in-4 12s infinite both; }
+  .screen .out-4 { animation: out-4 12s infinite both; }
+  .screen .press-4 { animation: press-4 12s infinite; }
+  .screen .tick-4 { animation: tick-4 12s infinite both; }
+  .screen .in-5 { animation: in-5 12s infinite both; }
+  .screen .out-5 { animation: out-5 12s infinite both; }
+  .screen .press-5 { animation: press-5 12s infinite; }
+  .screen .tick-5 { animation: tick-5 12s infinite both; }
+  .screen .in-6 { animation: in-6 12s infinite both; }
+  .screen .out-6 { animation: out-6 12s infinite both; }
+  .screen .press-6 { animation: press-6 12s infinite; }
+  .screen .tick-6 { animation: tick-6 12s infinite both; }
+  .screen .in-7 { animation: in-7 12s infinite both; }
+  .screen .out-7 { animation: out-7 12s infinite both; }
+  .screen .press-7 { animation: press-7 12s infinite; }
+  .screen .tick-7 { animation: tick-7 12s infinite both; }
+  .screen .in-8 { animation: in-8 12s infinite both; }
+  .screen .out-8 { animation: out-8 12s infinite both; }
+  .screen .press-8 { animation: press-8 12s infinite; }
+  .screen .tick-8 { animation: tick-8 12s infinite both; }
+  .screen .in-9 { animation: in-9 12s infinite both; }
+  .screen .out-9 { animation: out-9 12s infinite both; }
+  .screen .press-9 { animation: press-9 12s infinite; }
+  .screen .tick-9 { animation: tick-9 12s infinite both; }
+  .screen .in-10 { animation: in-10 12s infinite both; }
+  .screen .out-10 { animation: out-10 12s infinite both; }
+  .screen .press-10 { animation: press-10 12s infinite; }
+  .screen .tick-10 { animation: tick-10 12s infinite both; }
+}
+@keyframes in-1 { 0%, 10% { opacity: 0; translate: 0 .6em; } 13%, 92% { opacity: 1; translate: 0; }
+  97%, 100% { opacity: 0; } }
+@keyframes out-1 { 0%, 12% { opacity: 1; } 14%, 94% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes press-1 { 0%, 11% { scale: 1; } 13% { scale: .9; } 15%, 100% { scale: 1; } }
+@keyframes tick-1 { 0%, 12% { opacity: 0; scale: 2; } 14%, 92% { opacity: 1; scale: 1; }
+  97%, 100% { opacity: 0; } }
+@keyframes in-2 { 0%, 17% { opacity: 0; translate: 0 .6em; } 20%, 92% { opacity: 1; translate: 0; }
+  97%, 100% { opacity: 0; } }
+@keyframes out-2 { 0%, 19% { opacity: 1; } 21%, 94% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes press-2 { 0%, 18% { scale: 1; } 20% { scale: .9; } 22%, 100% { scale: 1; } }
+@keyframes tick-2 { 0%, 19% { opacity: 0; scale: 2; } 21%, 92% { opacity: 1; scale: 1; }
+  97%, 100% { opacity: 0; } }
+@keyframes in-3 { 0%, 24% { opacity: 0; translate: 0 .6em; } 27%, 92% { opacity: 1; translate: 0; }
+  97%, 100% { opacity: 0; } }
+@keyframes out-3 { 0%, 26% { opacity: 1; } 28%, 94% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes press-3 { 0%, 25% { scale: 1; } 27% { scale: .9; } 29%, 100% { scale: 1; } }
+@keyframes tick-3 { 0%, 26% { opacity: 0; scale: 2; } 28%, 92% { opacity: 1; scale: 1; }
+  97%, 100% { opacity: 0; } }
+@keyframes in-4 { 0%, 31% { opacity: 0; translate: 0 .6em; } 34%, 92% { opacity: 1; translate: 0; }
+  97%, 100% { opacity: 0; } }
+@keyframes out-4 { 0%, 33% { opacity: 1; } 35%, 94% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes press-4 { 0%, 32% { scale: 1; } 34% { scale: .9; } 36%, 100% { scale: 1; } }
+@keyframes tick-4 { 0%, 33% { opacity: 0; scale: 2; } 35%, 92% { opacity: 1; scale: 1; }
+  97%, 100% { opacity: 0; } }
+@keyframes in-5 { 0%, 38% { opacity: 0; translate: 0 .6em; } 41%, 92% { opacity: 1; translate: 0; }
+  97%, 100% { opacity: 0; } }
+@keyframes out-5 { 0%, 40% { opacity: 1; } 42%, 94% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes press-5 { 0%, 39% { scale: 1; } 41% { scale: .9; } 43%, 100% { scale: 1; } }
+@keyframes tick-5 { 0%, 40% { opacity: 0; scale: 2; } 42%, 92% { opacity: 1; scale: 1; }
+  97%, 100% { opacity: 0; } }
+@keyframes in-6 { 0%, 45% { opacity: 0; translate: 0 .6em; } 48%, 92% { opacity: 1; translate: 0; }
+  97%, 100% { opacity: 0; } }
+@keyframes out-6 { 0%, 47% { opacity: 1; } 49%, 94% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes press-6 { 0%, 46% { scale: 1; } 48% { scale: .9; } 50%, 100% { scale: 1; } }
+@keyframes tick-6 { 0%, 47% { opacity: 0; scale: 2; } 49%, 92% { opacity: 1; scale: 1; }
+  97%, 100% { opacity: 0; } }
+@keyframes in-7 { 0%, 52% { opacity: 0; translate: 0 .6em; } 55%, 92% { opacity: 1; translate: 0; }
+  97%, 100% { opacity: 0; } }
+@keyframes out-7 { 0%, 54% { opacity: 1; } 56%, 94% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes press-7 { 0%, 53% { scale: 1; } 55% { scale: .9; } 57%, 100% { scale: 1; } }
+@keyframes tick-7 { 0%, 54% { opacity: 0; scale: 2; } 56%, 92% { opacity: 1; scale: 1; }
+  97%, 100% { opacity: 0; } }
+@keyframes in-8 { 0%, 59% { opacity: 0; translate: 0 .6em; } 62%, 92% { opacity: 1; translate: 0; }
+  97%, 100% { opacity: 0; } }
+@keyframes out-8 { 0%, 61% { opacity: 1; } 63%, 94% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes press-8 { 0%, 60% { scale: 1; } 62% { scale: .9; } 64%, 100% { scale: 1; } }
+@keyframes tick-8 { 0%, 61% { opacity: 0; scale: 2; } 63%, 92% { opacity: 1; scale: 1; }
+  97%, 100% { opacity: 0; } }
+@keyframes in-9 { 0%, 66% { opacity: 0; translate: 0 .6em; } 69%, 92% { opacity: 1; translate: 0; }
+  97%, 100% { opacity: 0; } }
+@keyframes out-9 { 0%, 68% { opacity: 1; } 70%, 94% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes press-9 { 0%, 67% { scale: 1; } 69% { scale: .9; } 71%, 100% { scale: 1; } }
+@keyframes tick-9 { 0%, 68% { opacity: 0; scale: 2; } 70%, 92% { opacity: 1; scale: 1; }
+  97%, 100% { opacity: 0; } }
+@keyframes in-10 { 0%, 73% { opacity: 0; translate: 0 .6em; } 76%, 92% { opacity: 1; translate: 0; }
+  97%, 100% { opacity: 0; } }
+@keyframes out-10 { 0%, 75% { opacity: 1; } 77%, 94% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes press-10 { 0%, 74% { scale: 1; } 76% { scale: .9; } 78%, 100% { scale: 1; } }
+@keyframes tick-10 { 0%, 75% { opacity: 0; scale: 2; } 77%, 92% { opacity: 1; scale: 1; }
+  97%, 100% { opacity: 0; } }
+
+/* The screens of the other section pages: a form, tasks with the ink of their domain, the locked phone. */
+.j-task .field, .j-plant .field { margin-top: 10px; font-weight: 700; }
+.j-task .field:first-child, .j-plant .field:first-child { margin-top: 0; }
+.j-task .field small, .j-plant .field small, .screen .drawer h4 { display: block; font-size: 11px; font-weight: 800;
+  letter-spacing: .04em; text-transform: uppercase; }
+.screen .actions { padding: 2px 12px 12px; }
+.screen .chip.small { min-height: 28px; padding: 0 10px; font-size: 12px; }
+.screen .chip.stack { display: inline-grid; align-content: center; justify-items: center; }
+.screen .task .stack { margin-left: auto; justify-items: end; align-items: center; }
+.screen .done { font-size: 12px; white-space: nowrap; }
+.screen .tag { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 99px; background: var(--ink);
+  color: var(--paper); font-size: 11px; font-weight: 800; }
+.screen .box { flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px;
+  border: 2px solid var(--ink); }
+.screen .box i { font-style: normal; font-weight: 800; font-size: 14px; line-height: 1; }
+.screen .task { display: flex; align-items: center; gap: 8px; padding: 8px 0; font-weight: 700;
+  border-top: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent); }
+.screen .task[data-of] { padding-left: 10px; box-shadow: inset 5px 0 0 var(--of); }
+.screen .task .chip { margin-left: auto; }
+.screen .task small { font-size: 11px; font-weight: 700; }
+.screen .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.screen .row small { font-size: 12px; font-weight: 700; }
+.screen [data-of="plants"] { --of: #35c781; }
+.screen [data-of="equipment"] { --of: #8fd0ef; }
+.screen [data-of="house"] { --of: #c9bdf0; }
+.screen .drawer { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 16px 84px; background: #fff;
+  border-top: 2px solid var(--ink); border-radius: 22px 22px 0 0; }
+.screen .drawer h4 { margin: 8px 0 2px; }
+/* Agenda 1: a task is written down. */
+.j-task .kinds { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.j-task .kinds span span, .j-task .kinds > span:not(.stack) { padding: 2px 8px; border: 1.5px solid;
+  border-radius: 99px; font-size: 12px; }
+.j-task .kinds .on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.j-task .preview { margin-top: 8px; padding: 6px 8px; background: var(--yellow); font-size: 12px; font-weight: 700; }
+.j-task .preview b { display: block; }
+.j-task .days { display: flex; gap: 4px; margin-top: 4px; }
+.j-task .days i { display: grid; place-items: center; width: 26px; height: 26px; border: 1.5px solid;
+  border-radius: 99px; font-size: 12px; font-style: normal; }
+.j-task .days .on { background: var(--ink); color: var(--paper); }
+.j-task .check { display: flex; align-items: center; gap: 8px; }
+.j-task .typed, .j-plant .typed { display: inline-block; max-width: 20em; overflow: hidden; white-space: nowrap;
+  vertical-align: bottom; }
+/* Agenda 2: the locked phone, in the morning, then in the evening. */
+.j-remind .screen { background: linear-gradient(#1d3bd1, #16247a); color: var(--paper); }
+.j-remind .clock { display: grid; justify-items: center; margin-top: 64px; font-size: 64px; font-weight: 800;
+  letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.j-remind .date { text-align: center; font-weight: 700; margin-top: 6px; }
+.j-remind .notif { position: absolute; left: 12px; right: 12px; top: 200px; padding: 12px 14px; border-radius: 18px;
+  background: var(--paper); color: var(--ink); }
+.j-remind .notif small { font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.j-remind .notif strong { display: block; font-size: 16px; }
+.j-remind .notif p { margin-top: 2px; font-size: 13px; font-weight: 600; }
+.j-remind .notif .chip { margin-top: 10px; }
+.j-remind .gone { position: absolute; left: 20px; right: 20px; top: 214px; text-align: center; font-size: 16px;
+  font-weight: 700; }
+/* Agenda 3: the week, then the day. */
+.j-week .views { display: flex; gap: 4px; margin-left: auto; font-size: 12px; }
+.j-week .views span { padding: 2px 8px; border: 1.5px solid; border-radius: 99px; }
+.j-week .views .on { background: var(--ink); color: var(--paper); }
+.j-week .day { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 44px; margin: 0 12px;
+  border-top: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent); }
+.j-week .day b { width: 56px; }
+.j-week .day span { padding: 1px 8px; border-radius: 99px; background: var(--of); font-size: 12px; font-weight: 700; }
+.j-week .day .probable { background: none; border: 1.5px dashed var(--ink); }
+.j-week .day .critical { background: var(--alert); color: #fff; }
+.screen .task .count { margin-left: 4px; padding: 0 7px; border-radius: 99px;
+  background: color-mix(in srgb, var(--ink) 12%, transparent); font-size: 12px; }
+/* Plants 1 and 2: a plant comes in; it is watered, or the rain did it. */
+.j-plant .photo { position: relative; display: block; width: 72px; height: 72px; margin-top: 4px; overflow: hidden;
+  border-radius: 10px; }
+.j-plant .photo .drawing { z-index: 0; width: 110%; right: -20%; bottom: -24%; }
+.j-plant .plant { margin: 0 12px; padding: 14px; }
+.j-plant .plant strong { display: block; font-size: 20px; letter-spacing: -.03em; }
+.j-water .head strong.stack { display: grid; }
+.j-water .drawer { padding-bottom: 20px; }
+.j-water .drawer > strong { display: block; font-size: 20px; letter-spacing: -.03em; }
+.j-water .hint { font-size: 12px; font-weight: 600; }
+.j-water .task { justify-content: space-between; }
+.j-water .task small { display: block; font-weight: 600; }
+.j-water .drawer .chip { margin-top: 12px; }
+.j-water .rain { margin: 0 12px 10px; padding: 8px 10px; background: #8fd0ef; font-size: 12px; font-weight: 700; }
+/* Plants 3: what the analysis proposes, accepted one by one. */
+.j-analysis .card h4 { text-transform: none; letter-spacing: -.01em; font-size: 14px; }
+.j-analysis .obs { margin-top: 8px; font-size: 13px; font-weight: 600; }
+.j-analysis .tag { margin-left: 0; }
+.j-analysis .tag.watch { background: var(--yellow); color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .j-task .typed, .j-plant .typed { animation: type-line 12s infinite steps(24, end); }
+}
+@keyframes type-line { 0%, 2% { max-width: 0; } 10%, 100% { max-width: 20em; } }
+
 /* Notes, opinions, "faite le": three small posters. */
 .trio { display: grid; grid-template-columns: repeat(3, 1fr); }
 .trio .poster { min-height: 300px; padding: 32px; display: flex; flex-direction: column; }
@@ -569,7 +769,6 @@ main { overflow-x: clip; }
 
 @media (max-width: 1100px) {
   .nav > a:not(.btn) { display: none; }
-  .menu { display: block; }
   .journey, .journey.flip { grid-template-columns: 1fr; gap: 80px; }
   .journey.flip .words { order: 0; }
   .people { grid-template-columns: repeat(2, 1fr); }

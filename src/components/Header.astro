@@ -1,8 +1,8 @@
 ---
 import { sections } from "../data/sections"
 
-// The menu lists the section pages that exist (src/data/sections.ts). "Être prévenu" goes to the waiting list at the
-// bottom of the page, or of the wall when the page has none.
+// The menu, on every screen, lists the section pages that exist (src/data/sections.ts). "Être prévenu" goes to the
+// waiting list at the bottom of the page, or of the wall when the page has none.
 interface Props {
   signup: boolean
 }
@@ -31,7 +31,6 @@ const current = (path: string) => (Astro.url.pathname === path ? "page" : undefi
   </a>
   <nav class="nav" aria-label="Principale">
     <a href="/#memoire">Ce qu’elle retient</a>
-    <a href="/cuisine/" aria-current={current("/cuisine/")}>Cuisine</a>
     <a href="/#pour-qui">Pour qui</a>
     <a href="/#questions">Questions</a>
     <details class="menu">
