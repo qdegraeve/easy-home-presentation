@@ -354,7 +354,7 @@ main { overflow-x: clip; }
 
 /* A section page: its poster grew from the wall. */
 .sheet-hero { min-height: calc(78svh - var(--top)); padding: 40px max(40px, calc((100vw - 1320px) / 2 + 40px)) 56px;
-  display: flex; flex-direction: column; justify-content: flex-end; view-transition-name: kitchen; }
+  display: flex; flex-direction: column; justify-content: flex-end; view-transition-class: sheet; }
 .sheet-hero .back { position: absolute; top: 24px; left: max(40px, calc((100vw - 1320px) / 2 + 40px));
   font-size: 18px; font-weight: 700; text-decoration: none; }
 .sheet-hero .back:hover { text-decoration: underline; }
@@ -367,13 +367,15 @@ main { overflow-x: clip; }
   .sheet-hero > :not(.drawing, .back) { animation: rise 600ms var(--land) both; animation-delay: 200ms; }
   .sheet-hero .drawing .ghost { animation: register 1100ms var(--land) both; animation-delay: 300ms; }
 }
-::view-transition-group(kitchen) { animation-duration: 450ms; animation-timing-function: var(--move); }
+/* The poster that grows into its page, or shrinks back into the wall, is a sheet: its name is the section's
+   (SheetHero.astro), and the script marks its poster on the wall (Base.astro). The other posters fall. */
+::view-transition-group(*.sheet) { animation-duration: 450ms; animation-timing-function: var(--move); }
 .p-hero { view-transition-name: hero; } .p-agenda { view-transition-name: agenda; }
 .p-plants { view-transition-name: plants; } .p-house { view-transition-name: house; }
 .p-equipment { view-transition-name: equipment; } .p-infos { view-transition-name: infos; }
 .p-shopping { view-transition-name: shopping; } .p-addresses { view-transition-name: addresses; }
 .p-trust { view-transition-name: trust; }
-.wall > .poster:not(.p-kitchen) { view-transition-class: piece; }
+.wall > .poster { view-transition-class: piece; }
 ::view-transition-old(*.piece) { animation: piece-out 420ms var(--move) both; }
 ::view-transition-new(*.piece) { animation: piece-in 520ms var(--land) both; }
 ::view-transition-old(agenda.piece), ::view-transition-new(agenda.piece) { animation-delay: 30ms; }
@@ -386,7 +388,7 @@ main { overflow-x: clip; }
 ::view-transition-old(trust.piece), ::view-transition-new(trust.piece) { animation-delay: 120ms; }
 @keyframes piece-out { to { opacity: 0; translate: 0 9vh; scale: .9; rotate: 4deg; } }
 @keyframes piece-in { from { opacity: 0; translate: 0 9vh; scale: .9; rotate: -4deg; } }
-::view-transition-old(kitchen), ::view-transition-new(kitchen) { height: 100%; object-fit: cover;
+::view-transition-old(*.sheet), ::view-transition-new(*.sheet) { height: 100%; object-fit: cover;
   object-position: left top; }
 
 /* A journey: the words on one side, the phone that plays it on the other. */

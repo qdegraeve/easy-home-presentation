@@ -17,6 +17,9 @@ affiches) font foi. Les lire avant de changer la structure ou le ton du site.
 - **Le moins de JavaScript possible** : le mouvement est en CSS, et la page reste complète et fixe sans lui ou avec
   `prefers-reduced-motion`. Tout ce qui boucle a un bouton Pause.
 - **Une page n'est liée que si elle existe** : la CI vérifie les liens et les ancres.
+- **Ajouter une page de section** : `src/pages/<nom>.astro` sur le modèle de `cuisine.astro` (`SheetHero`, deux
+  ou trois `Journey`, les questions, `MoreSections`), puis son adresse dans `page` de `src/data/sections.ts` : son
+  affiche du mur devient un lien, et la transition entre les deux marche d'elle-même.
 - Style : 2 espaces, 120 caractères au plus par ligne, pas de ligne vide en fin de fichier.
 - Dépendances : la version la plus récente datant d'au moins deux semaines, figée dans `package.json`.
 

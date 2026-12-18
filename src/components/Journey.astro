@@ -1,0 +1,31 @@
+---
+// A journey: the words and their steps on one side, the phone where the app's screen plays on a loop on the other.
+// The screen is decoration (aria-hidden): everything it shows is said in the words. It plays only in view and has
+// its Pause button (motion.js, WCAG 2.2.2).
+interface Props {
+  id: string
+  step: string
+  title: string
+  // The class of the phone, which names its animation in vitrine.css (`.j-paste`, `.j-serve`…).
+  screen: string
+  flip?: boolean
+}
+
+const { id, step, title, screen, flip = false } = Astro.props
+const name = step.replace(/^\d+\.\s*/, "")
+---
+<section class:list={["journey", "wrap", { flip }]} aria-labelledby={id}>
+  <div class="words">
+    <p class="step">{step}</p>
+    <h2 id={id}>{title}</h2>
+    <slot />
+  </div>
+  <div class={`phone demo ${screen}`}>
+    <div class="screen" aria-hidden="true">
+      <slot name="screen" />
+    </div>
+    <button class="btn pause" type="button" aria-pressed="false" aria-label={`Mettre en pause le parcours ${name}`}>
+      Pause
+    </button>
+  </div>
+</section>

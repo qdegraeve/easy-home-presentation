@@ -1,0 +1,255 @@
+---
+import Base from "../layouts/Base.astro"
+import Drawing from "../components/Drawing.astro"
+import Journey from "../components/Journey.astro"
+import MoreSections from "../components/MoreSections.astro"
+import SheetHero from "../components/SheetHero.astro"
+
+// Every sentence and every screen follows the app (RecipeImport::TextTranscription, Recipes::AddToShopping, the
+// cooking mode): read them again against the code before changing them.
+const description = "Colle une recette, ajuste les portions, envoie les manquants aux courses et cuisine pas à pas, " +
+  "écran allumé. Le livre de cuisine de ton foyer."
+---
+<Base title="Cuisine : les recettes de ton foyer, partagées | Easy Home" description={description}>
+  <SheetHero section="kitchen">
+    <Fragment slot="title">Les recettes qu’on refait vraiment.</Fragment>
+    La tarte de mamie, le cari du dimanche, «&nbsp;sans piment pour les petits&nbsp;»&nbsp;: le livre de cuisine du
+    foyer. Si celui qui cuisine d’habitude n’est pas là, les autres savent faire.
+  </SheetHero>
+
+  <Journey id="j1" step="1. Ajouter" title="Colle-la, c’est rangé." screen="j-paste">
+    <p>
+      Le message de mamie, une note, une page web&nbsp;: colle le texte, et «&nbsp;Transcrire&nbsp;» range le nom, les
+      portions, les ingrédients et les étapes. Rien n’est enregistré&nbsp;: tu relis à côté de l’original, tu
+      corriges, puis tu ajoutes la recette.
+    </p>
+    <ol role="list">
+      <li>Colle le texte, ou l’adresse d’un site de recettes.</li>
+      <li>Touche «&nbsp;Transcrire&nbsp;».</li>
+      <li>Relis ce que l’app te signale, puis ajoute la recette.</li>
+    </ol>
+    <div class="scroller" slot="screen">
+      <div class="bar">Nouvelle recette</div>
+      <div class="card">
+        <h4>Texte d’origine</h4>
+        <span class="typed msg">Tarte aux pommes de mamie pour 6 personnes
+
+- 1 pâte brisée
+- 4 pommes
+- 80 g de sucre
+- 2 œufs et 20 cl de crème
+
+Étale la pâte, pose les pommes.
+Bats les œufs, la crème et le sucre.
+Enfourne à 180°, 35 min.</span>
+      </div>
+      <div style="padding: 0 12px 12px"><span class="chip press">Transcrire</span></div>
+      <p class="note fill" style="--n: 0">
+        Transcrite&nbsp;: 4 ingrédients, 3 étapes. Vérifie, puis ajoute la recette.
+      </p>
+      <p class="warn fill" style="--n: 1">
+        Une ligne semble contenir deux ingrédients&nbsp;: «&nbsp;2 œufs et 20 cl de crème&nbsp;». Coupe-la pour bien
+        les envoyer aux courses.
+      </p>
+      <div class="card">
+        <h4>Recette</h4>
+        <div class="field fill" style="--n: 2"><small>Nom</small>Tarte aux pommes de mamie</div>
+        <div class="field fill" style="--n: 3"><small>Pour</small>6 personnes</div>
+        <div class="field fill" style="--n: 4">
+          <small>Ingrédients</small>
+          <ul><li>1 pâte brisée</li><li>4 pommes</li><li>80 g de sucre</li><li>2 œufs et 20 cl de crème</li></ul>
+        </div>
+        <div class="field fill" style="--n: 5">
+          <small>Préparation</small>
+          <ul>
+            <li>Étale la pâte, pose les pommes.</li><li>Bats les œufs, la crème et le sucre.</li>
+            <li>Enfourne à 180°, 35 min.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </Journey>
+
+  <div class="journey-band">
+    <Journey id="j2" step="2. Préparer" title="Pour six au lieu de quatre." screen="j-serve" flip>
+      <p>
+        Les quantités des ingrédients suivent le nombre de personnes. Coche ce qui te manque&nbsp;: c’est sur la liste
+        de courses de tout le foyer. Ce qui y est déjà n’est pas touché, et l’app te le dit.
+      </p>
+      <ol role="list">
+        <li>Ajuste le nombre de personnes.</li>
+        <li>Coche ce qui te manque.</li>
+        <li>Ajoute-le aux courses, d’un geste.</li>
+      </ol>
+      <Fragment slot="screen">
+        <div class="head" data-ink="coral">
+          <strong>Cari poulet</strong>
+          <div class="stepper">
+            <i>−</i><span class="swap"><span>4 personnes</span><span>6 personnes</span></span><i>+</i>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Ingrédients</h4>
+          <ul>
+            <li>
+              <span class="box on" style="--n: 0"></span>
+              <span class="q swap"><span>1 kg</span><span>1,5 kg</span></span> de poulet
+            </li>
+            <li>
+              <span class="box"></span><span class="q swap"><span>2</span><span>3</span></span> oignons
+              <span class="listed">· déjà dans les courses</span>
+            </li>
+            <li>
+              <span class="box on" style="--n: 1"></span>
+              <span class="q swap"><span>4</span><span>6</span></span> tomates
+            </li>
+            <li>
+              <span class="box on" style="--n: 2"></span>
+              <span class="q swap"><span>1 c. à soupe</span><span>1,5 c. à soupe</span></span> de curcuma
+            </li>
+            <li><span class="box"></span>Sel, poivre</li>
+          </ul>
+        </div>
+        <div style="padding: 4px 12px">
+          <span class="chip press swap late">
+            <span>Ajouter aux courses</span>
+            <span>Ajouter 3 manquants aux courses</span>
+          </span>
+        </div>
+        <p class="toast"><span>3 ingrédients dans les courses.</span><u>Annuler</u></p>
+      </Fragment>
+    </Journey>
+  </div>
+
+  <Journey id="j3" step="3. Cuisiner" title="Les mains dans la farine." screen="j-cook">
+    <p>
+      Une étape à la fois, en grand, et l’écran reste allumé. Une durée écrite dans une étape («&nbsp;10 min&nbsp;»)
+      devient un minuteur, et les ingrédients restent à un geste.
+    </p>
+    <ol role="list">
+      <li>Touche «&nbsp;Cuisiner pas à pas&nbsp;».</li>
+      <li>Lance le minuteur de l’étape, passe à la suivante.</li>
+      <li>«&nbsp;Terminé&nbsp;»&nbsp;: la recette est notée faite aujourd’hui.</li>
+    </ol>
+    <Fragment slot="screen">
+      <div class="bar"><span class="awake">Écran allumé</span><b>✕</b></div>
+      <div class="pill">
+        <span>Étape 2 · 10 min</span>
+        <span class="clock">
+          <span style="--n: 1">9:00</span><span style="--n: 2">8:00</span>
+          <span style="--n: 3">7:00</span><span style="--n: 4">6:00</span><span style="--n: 5">5:00</span>
+          <span class="hold" style="--n: 6">4:00</span><span style="--n: 0">10:00</span>
+        </span>
+      </div>
+      <div class="slides">
+        <div class="slide">
+          <small>Étape 2 sur 4</small>
+          <p>Fais revenir les oignons et le poulet, 10&nbsp;min.</p>
+          <span class="chip start">Lancer le minuteur&nbsp;: 10 min</span>
+          <p class="then">Ensuite&nbsp;: ajoute les tomates et le curcuma…</p>
+        </div>
+        <div class="slide">
+          <small>Étape 3 sur 4</small>
+          <p>Ajoute les tomates et le curcuma. Laisse mijoter 30&nbsp;min.</p>
+          <span class="chip">Lancer le minuteur&nbsp;: 30 min</span>
+          <p class="then">Ensuite&nbsp;: sers avec le riz.</p>
+        </div>
+      </div>
+      <div class="nav-steps"><span>Précédente</span><span>Ingrédients</span><span>Suivante</span></div>
+    </Fragment>
+  </Journey>
+
+  <section aria-labelledby="trio-titre">
+    <h2 class="sr-only" id="trio-titre">Ce que le foyer en pense</h2>
+    <div class="trio">
+      <div class="poster" data-ink="cream">
+        <h3>Les notes du foyer</h3>
+        <blockquote>«&nbsp;Sans piment pour les petits, on le sert à part.&nbsp;»</blockquote>
+      </div>
+      <div class="poster" data-ink="pink">
+        <h3>L’avis de chacun</h3>
+        <p class="votes"><span>Bof</span><span>On aime</span><span class="on">On adore</span></p>
+      </div>
+      <div class="poster" data-ink="yellow">
+        <Drawing name="calendar" />
+        <h3>La dernière fois&nbsp;?</h3>
+        <p>7 fois, la dernière le 12 décembre.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wrap faq" id="questions" aria-labelledby="faq-titre">
+    <h2 id="faq-titre">Questions sur la Cuisine.</h2>
+    <details>
+      <summary>Comment j’ajoute une recette&nbsp;?</summary>
+      <div>
+        <p>Tape-la, colle un texte (un message, une note, une page) ou donne l’adresse d’un site.</p>
+        <p>
+          Avec un texte, «&nbsp;Transcrire&nbsp;» remplit la recette à côté de l’original&nbsp;: rien n’est enregistré
+          tant que tu ne l’as pas ajoutée.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Ça marche avec n’importe quel site&nbsp;?</summary>
+      <div>
+        <p>
+          Avec ceux qui décrivent leurs recettes dans le format standard du web, comme la plupart des sites de
+          recettes. Sinon, copie le texte de la page et colle-le.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>C’est de l’IA&nbsp;?</summary>
+      <div>
+        <p>
+          Pas pour les recettes&nbsp;: la transcription suit des règles, et elle te signale ce qu’elle n’a pas su lire
+          (un nom absent, deux ingrédients sur une ligne).
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Les quantités changent aussi dans les étapes&nbsp;?</summary>
+      <div><p>Non, seulement dans les ingrédients. Une ligne que l’app ne sait pas lire reste telle quelle.</p></div>
+    </details>
+    <details>
+      <summary>Et si un ingrédient est déjà sur la liste de courses&nbsp;?</summary>
+      <div><p>Il n’est pas touché, et l’app te le dit. Les quantités ne s’additionnent pas.</p></div>
+    </details>
+    <details>
+      <summary>L’écran reste vraiment allumé&nbsp;?</summary>
+      <div>
+        <p>Oui, en mode cuisine, dans l’app Android et dans les navigateurs qui le permettent.</p>
+        <p>Les minuteurs vivent dans la page&nbsp;: ils ne sonnent pas écran verrouillé, d’où l’écran allumé.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Je peux envoyer une recette à quelqu’un&nbsp;?</summary>
+      <div><p>Oui, en texte&nbsp;: par le partage de ton téléphone (WhatsApp, SMS, e-mail…), ou copiée.</p></div>
+    </details>
+    <details>
+      <summary>Qui voit nos recettes&nbsp;?</summary>
+      <div>
+        <p>
+          Les membres du foyer. Un invité ne les voit que si tu lui ouvres la cuisine&nbsp;: il peut donner son avis,
+          écrire une note et dire qu’il l’a faite, mais pas ajouter ni modifier une recette.
+        </p>
+        <p>
+          Une recette ne peut être supprimée que par celui qui l’a ajoutée ou par un gestionnaire, car elle emporte les
+          notes et les avis des autres.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Et si je fais partie de plusieurs foyers&nbsp;?</summary>
+      <div>
+        <p>
+          Tu retrouves les recettes de tous tes foyers au même endroit, chacune avec le nom de son foyer. Les manquants
+          vont aux courses du foyer où tu es.
+        </p>
+      </div>
+    </details>
+  </section>
+
+  <MoreSections current="kitchen" />
+</Base>
