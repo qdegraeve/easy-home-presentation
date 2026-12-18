@@ -1,0 +1,134 @@
+---
+import Base from "../layouts/Base.astro"
+import Journey from "../components/Journey.astro"
+import MoreSections from "../components/MoreSections.astro"
+import SheetHero from "../components/SheetHero.astro"
+
+// Every sentence and every screen follows the app (the task sheet, the history, the catalogue of suggestions,
+// ADR 0016 and 0028): read them again against the code before changing them.
+const description = "Les poubelles, le ménage, ce qui revient : chaque tâche a son « Comment faire », et " +
+  "l’historique dit qui l’a fait, et quand."
+---
+<Base title="Maison : les tâches du foyer, et qui les a faites | Easy Home" description={description}>
+  <SheetHero section="house">
+    <Fragment slot="title">Tout le monde participe.</Fragment>
+    Les poubelles, le ménage, ce qui revient&nbsp;: chacun voit ce qu’il reste à faire, sait comment le faire, et
+    personne n’a à demander qui s’en est occupé.
+  </SheetHero>
+
+  <Journey id="j1" step="1. Faire" title="Même la première fois." screen="j-sheet">
+    <p>
+      Chaque tâche a sa fiche&nbsp;: son échéance, son rappel, son «&nbsp;Comment faire&nbsp;» en mots et en photo, et
+      ses derniers passages. Celui qui ne l’a jamais fait sait faire, sans appeler celui qui sait.
+    </p>
+    <ol role="list">
+      <li>Ouvre la tâche.</li>
+      <li>Lis comment faire, regarde la photo.</li>
+      <li>«&nbsp;Fait&nbsp;»&nbsp;: c’est noté, avec ton nom.</li>
+    </ol>
+    <Fragment slot="screen">
+      <div class="head" data-ink="lilac">
+        <small>Tâche de la maison</small>
+        <strong>Sortir la poubelle jaune</strong>
+      </div>
+      <div class="card">
+        <p class="row stack">
+          <span class="out-5">Prochaine fois&nbsp;: aujourd’hui</span><b class="in-5">Fait aujourd’hui</b>
+        </p>
+        <p class="row"><small>Rappel le jour même à 19 h</small></p>
+      </div>
+      <div class="card in-2">
+        <h4>Comment faire</h4>
+        <p class="howto">Le soir, bac jaune devant le portail, couvercle fermé.</p>
+        <span class="photo" data-ink="yellow"></span>
+      </div>
+      <div class="card">
+        <h4>Ses 3 derniers passages</h4>
+        <p class="pass in-5">ven. 18 déc. · par toi · à temps</p>
+        <p class="pass">mar. 8 déc. · par Léa · à temps</p>
+        <p class="pass">mar. 24 nov. · par Tom · 1 jour de retard</p>
+      </div>
+      <div class="actions out-5"><span class="chip press-4">Fait</span></div>
+    </Fragment>
+  </Journey>
+
+  <div class="journey-band" style="--band: #c9bdf0">
+    <Journey id="j2" step="2. Retrouver" title="Qui l’a fait, et quand." screen="j-history" flip>
+      <p>
+        L’historique garde, pour chaque tâche, la dernière fois et qui l’a faite, et signale celles qui sont souvent
+        en retard. Sa fiche montre ses derniers passages. Une poubelle oubliée de cocher&nbsp;? «&nbsp;Je l’ai
+        fait&nbsp;» depuis sa fiche, et tu dis quel jour.
+      </p>
+      <ol role="list">
+        <li>Cherche une tâche, un équipement, une plante.</li>
+        <li>Vois la dernière fois, et par qui.</li>
+        <li>Ouvre sa fiche pour ses derniers passages.</li>
+      </ol>
+      <Fragment slot="screen">
+        <div class="bar">Historique</div>
+        <div class="search"><span class="typed">poubelle</span></div>
+        <div class="card">
+          <p class="entry"><b>Sortir la poubelle jaune</b><small>Fait le 8 déc. par Léa</small></p>
+          <p class="entry">
+            <b>Rentrer la poubelle jaune</b><small>Fait le 9 déc. par Tom</small>
+            <span class="tag late">souvent en retard</span>
+          </p>
+          <p class="entry"><b>Sortir les encombrants</b><small>Jamais fait</small></p>
+          <p class="entry out-2"><b>Nettoyer le filtre</b><small>Lave-vaisselle · Fait hier par toi</small></p>
+        </div>
+      </Fragment>
+    </Journey>
+  </div>
+
+  <section class="band wrap faq" id="questions" aria-labelledby="faq-titre">
+    <h2 id="faq-titre">Questions sur la Maison.</h2>
+    <details>
+      <summary>Il faut tout écrire soi-même&nbsp;?</summary>
+      <div>
+        <p>
+          Les poubelles sont proposées toutes prêtes&nbsp;: sortir la jaune et la grise, avec leur rythme et leur rappel
+          la veille de la collecte&nbsp;; rentrer la jaune&nbsp;; les encombrants, une fois. Tu les ajustes à ta
+          commune.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Une tâche sans date, c’est possible&nbsp;?</summary>
+      <div>
+        <p>
+          Oui, «&nbsp;Quand il le faut&nbsp;»&nbsp;: elle n’a pas d’échéance, tu notes quand tu la fais, et l’historique
+          garde la dernière fois.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Où vont les photos du «&nbsp;Comment faire&nbsp;»&nbsp;?</summary>
+      <div>
+        <p>
+          Avec la tâche. Pour une tâche de la piscine ou d’une plante, elles sont aussi dans les photos de la piscine ou
+          de la plante.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>On voit qui ne fait jamais rien&nbsp;?</summary>
+      <div>
+        <p>
+          On voit qui a fait quoi, pas de classement. Une tâche souvent faite en retard est signalée, pour en revoir le
+          rythme, pas pour accuser quelqu’un.
+        </p>
+      </div>
+    </details>
+    <details>
+      <summary>Et si quelqu’un supprime son compte&nbsp;?</summary>
+      <div>
+        <p>
+          Ce qu’il a fait reste dans l’historique, sans son nom&nbsp;: «&nbsp;par un ancien membre&nbsp;». S’il quitte
+          seulement le foyer, son nom reste.
+        </p>
+      </div>
+    </details>
+  </section>
+
+  <MoreSections current="house" />
+</Base>

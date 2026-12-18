@@ -686,10 +686,14 @@ main { overflow-x: clip; }
   border-top: 2px solid var(--ink); border-radius: 22px 22px 0 0; }
 .screen .drawer h4 { margin: 8px 0 2px; }
 /* Agenda 1: a task is written down. */
-.j-task .kinds { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-.j-task .kinds span span, .j-task .kinds > span:not(.stack) { padding: 2px 8px; border: 1.5px solid;
-  border-radius: 99px; font-size: 12px; }
-.j-task .kinds .on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+/* Pills: the kinds of a task or an equipment, the stores, the tabs. */
+.screen :is(.kinds, .stores, .tabs) { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.screen :is(.kinds, .stores, .tabs) > span:not(.stack), .screen :is(.kinds, .stores, .tabs) .stack > span {
+  padding: 2px 8px; border: 1.5px solid; border-radius: 99px; background: var(--paper); font-size: 12px;
+  font-weight: 700; }
+.screen :is(.kinds, .stores, .tabs) span.on:not(.stack) { background: var(--ink); color: var(--paper);
+  border-color: var(--ink); }
+.screen :is(.stores, .tabs) { margin: 0 12px 10px; }
 .j-task .preview { margin-top: 8px; padding: 6px 8px; background: var(--yellow); font-size: 12px; font-weight: 700; }
 .j-task .preview b { display: block; }
 .j-task .days { display: flex; gap: 4px; margin-top: 4px; }
@@ -697,8 +701,8 @@ main { overflow-x: clip; }
   border-radius: 99px; font-size: 12px; font-style: normal; }
 .j-task .days .on { background: var(--ink); color: var(--paper); }
 .j-task .check { display: flex; align-items: center; gap: 8px; }
-.j-task .typed, .j-plant .typed { display: inline-block; max-width: 20em; overflow: hidden; white-space: nowrap;
-  vertical-align: bottom; }
+:is(.j-task, .j-plant, .j-history, .j-list) .typed { display: inline-block; max-width: 20em; overflow: hidden;
+  white-space: nowrap; vertical-align: bottom; }
 /* Agenda 2: the locked phone, in the morning, then in the evening. */
 .j-remind .screen { background: linear-gradient(#1d3bd1, #16247a); color: var(--paper); }
 .j-remind .clock { display: grid; justify-items: center; margin-top: 64px; font-size: 64px; font-weight: 800;
@@ -722,7 +726,7 @@ main { overflow-x: clip; }
 .j-week .day span { padding: 1px 8px; border-radius: 99px; background: var(--of); font-size: 12px; font-weight: 700; }
 .j-week .day .probable { background: none; border: 1.5px dashed var(--ink); }
 .j-week .day .critical { background: var(--alert); color: #fff; }
-.screen .task .count { margin-left: 4px; padding: 0 7px; border-radius: 99px;
+.screen .count { margin-left: 4px; padding: 0 7px; border-radius: 99px;
   background: color-mix(in srgb, var(--ink) 12%, transparent); font-size: 12px; }
 /* Plants 1 and 2: a plant comes in; it is watered, or the rain did it. */
 .j-plant .photo { position: relative; display: block; width: 72px; height: 72px; margin-top: 4px; overflow: hidden;
@@ -743,8 +747,53 @@ main { overflow-x: clip; }
 .j-analysis .obs { margin-top: 8px; font-size: 13px; font-weight: 600; }
 .j-analysis .tag { margin-left: 0; }
 .j-analysis .tag.watch { background: var(--yellow); color: var(--ink); }
+/* House 1 and 2: the sheet of a task, then the history. */
+.screen .head small { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 800; }
+.j-sheet .card .row + .row { margin-top: 4px; }
+.j-sheet .row.stack { display: grid; }
+.j-sheet .howto { font-weight: 700; }
+.j-sheet .photo { display: block; height: 54px; margin-top: 8px; border-radius: 8px;
+  background: repeating-linear-gradient(-45deg, var(--bg) 0 12px, color-mix(in srgb, var(--bg) 70%, #fff) 12px 24px); }
+.j-sheet .pass { padding: 4px 0; font-size: 12px; font-weight: 700; }
+.j-sheet .pass.stack { display: grid; }
+.j-history .search { margin: 0 12px 10px; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 99px;
+  background: #fff; font-weight: 700; }
+.j-history .entry { padding: 8px 0; border-top: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent); }
+.j-history .entry:first-child { border-top: 0; }
+.j-history .entry b, .j-history .entry small { display: block; }
+.j-history .entry small { font-size: 12px; font-weight: 600; }
+.j-history .entry .tag { margin: 4px 0 0; }
+.screen .tag.late { background: var(--alert); color: #fff; }
+/* Equipment 1 and 2: the kind, its suggestions; then its sheet, from its care to the household's exchanges. */
+.screen .hint { font-size: 12px; font-weight: 600; }
+.j-kind .drawer .chip { margin-top: 12px; }
+.j-kind .task small, .j-equipment .task small { margin-left: auto; }
+.j-equipment .panels { display: grid; }
+.j-equipment .panels > * { grid-area: 1 / 1; }
+.j-equipment .note { font-size: 13px; font-weight: 600; }
+.j-equipment .comment { padding: 8px 0; font-size: 13px; font-weight: 600;
+  border-top: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent); }
+.j-equipment .comment b { margin-right: 6px; }
+.j-equipment .comment small { font-size: 11px; }
+/* Shopping 1 and 2: the list fills in, then the basket. */
+.screen .item { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-weight: 700; }
+.screen .item small { margin-left: auto; font-size: 12px; font-weight: 600; }
+.screen .aisle { display: block; margin-top: 6px; font-size: 11px; font-weight: 800; }
+.j-list .input { margin: 0 12px 6px; padding: 9px 12px; border: 2px solid var(--ink); background: #fff;
+  font-weight: 700; }
+.j-list .input .stack { display: grid; }
+.j-list .placeholder { color: color-mix(in srgb, var(--ink) 55%, transparent); }
+.j-list .suggest { display: flex; justify-content: space-between; gap: 8px; margin: 0 12px 8px; padding: 8px 12px;
+  background: var(--ink); color: var(--paper); }
+.j-list .suggest small { font-size: 12px; }
+.j-basket .bar .chip { margin-left: auto; }
+.j-basket .bar .count { background: var(--paper); color: var(--ink); }
+.j-basket .drawer { padding-bottom: 84px; }
+.j-basket .drawer s { text-decoration-thickness: 2px; }
+.j-basket .drawer .chip { margin-top: 8px; }
+.j-basket .toast { display: flex; justify-content: space-between; gap: 12px; }
 @media (prefers-reduced-motion: no-preference) {
-  .j-task .typed, .j-plant .typed { animation: type-line 12s infinite steps(24, end); }
+  :is(.j-task, .j-plant, .j-history, .j-list) .typed { animation: type-line 12s infinite steps(24, end); }
 }
 @keyframes type-line { 0%, 2% { max-width: 0; } 10%, 100% { max-width: 20em; } }
 
