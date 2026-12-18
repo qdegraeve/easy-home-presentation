@@ -14,6 +14,7 @@ const { article } = Astro.props
 const { Content } = await render(article)
 const { title, description, published } = article.data
 const section = sectionByKey(article.data.section)
+const image = `/partage${section.page?.replace(/\/$/, "") ?? "/accueil"}.png`
 const day = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" })
 const structuredData = {
   "@context": "https://schema.org",
@@ -22,13 +23,15 @@ const structuredData = {
   description,
   inLanguage: "fr",
   datePublished: published.toISOString().slice(0, 10),
+  image: Astro.site ? new URL(image, Astro.site).href : image,
   author: { "@type": "Organization", name: "Easy Home" }
 }
 ---
 <Base
   title={`${title} | Easy Home`}
   description={description}
-  image={`/partage${section.page?.replace(/\/$/, "") ?? "/accueil"}.png`}
+  image={image}
+  type="article"
   structuredData={structuredData}
 >
   <article class="band wrap legal article" aria-labelledby="titre">

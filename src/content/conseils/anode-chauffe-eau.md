@@ -53,6 +53,6 @@ groupe de sécurité, l’eau doit couler dans l’évacuation, puis referme. Un
 
 ## Ne plus y penser
 
-Dans Easy Home, un chauffe-eau arrive avec ces deux tâches toutes prêtes : manœuvrer le groupe de sécurité tous les
-mois, faire contrôler l’anode tous les deux ans. Le jour venu, tout le foyer le voit, et l’historique dit quand ça a
-été fait pour la dernière fois.
+Dans Easy Home, un chauffe-eau te propose ces deux tâches, tu coches celles qui servent : manœuvrer le groupe de
+sécurité tous les mois, faire contrôler l’anode tous les deux ans. Le jour venu, tout le foyer le voit, et l’historique
+dit quand ça a été fait pour la dernière fois.

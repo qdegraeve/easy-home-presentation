@@ -46,6 +46,6 @@ paniers des skimmers, faire un contre-lavage du filtre toutes les deux semaines.
 
 ## Ne plus y penser
 
-Dans Easy Home, une piscine arrive avec ces tâches toutes prêtes : le pH et le chlore, les skimmers, le
+Dans Easy Home, une piscine te propose ces tâches toutes prêtes : le pH et le chlore, les skimmers, le
 contre-lavage, le passage en hiver austral le 1<sup>er</sup> mai et la préparation à la saison cyclonique le
 1<sup>er</sup> novembre. Tu coches celles qui servent ; le jour venu, le foyer le voit.

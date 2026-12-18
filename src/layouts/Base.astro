@@ -12,11 +12,23 @@ interface Props {
   image?: string
   // Structured data for search engines (schema.org), written as JSON-LD.
   structuredData?: object
+  // Open Graph type: "article" for the advice articles.
+  type?: "website" | "article"
+  // No canonical address for the page served at any unknown address (404).
+  canonical?: boolean
 }
 
-const { title, description, signup = true, image = "/partage/accueil.png", structuredData } = Astro.props
+const {
+  title,
+  description,
+  signup = true,
+  image = "/partage/accueil.png",
+  structuredData,
+  type = "website",
+  canonical: hasCanonical = true
+} = Astro.props
 // Absolute addresses need the site's (astro.config.mjs): until it is set, no canonical link and a relative image.
-const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href
+const canonical = hasCanonical && Astro.site && new URL(Astro.url.pathname, Astro.site).href
 const imageUrl = Astro.site ? new URL(image, Astro.site).href : image
 ---
 <!doctype html>
@@ -29,7 +41,7 @@ const imageUrl = Astro.site ? new URL(image, Astro.site).href : image
     <!-- Not indexed until the launch: the name, the price and the waiting list are still open. -->
     <meta name="robots" content="noindex" />
     {canonical && <link rel="canonical" href={canonical} />}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:site_name" content="Easy Home" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content={title} />
@@ -39,7 +51,10 @@ const imageUrl = Astro.site ? new URL(image, Astro.site).href : image
     <meta property="og:image:height" content="630" />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta name="twitter:card" content="summary_large_image" />
-    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+    {structuredData && (
+      // "<" escaped, so that no text in the data can close the script element.
+      <script type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")} />
+    )}
     <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
     <slot name="head" />
     <script is:inline>

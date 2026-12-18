@@ -40,6 +40,6 @@ rinçage va dans le réservoir de la porte, sans dépasser le repère.
 
 ## Ne plus y penser
 
-Dans Easy Home, un lave-vaisselle arrive avec ces trois tâches : le filtre tous les mois, le sel et le liquide de
-rinçage quand il le faut, chacune avec son « Comment faire ». Celui qui ne l’a jamais fait sait faire, et quand le
-sel manque, il part sur la liste de courses depuis la tâche.
+Dans Easy Home, un lave-vaisselle te propose ces trois tâches, tu coches celles qui servent : le filtre tous les mois,
+le sel et le liquide de rinçage quand il le faut, chacune avec son « Comment faire ». Celui qui ne l’a jamais fait sait
+faire, et quand le sel manque, il part sur la liste de courses depuis la tâche.

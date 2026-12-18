@@ -5,6 +5,10 @@
 import { writeFileSync } from "node:fs"
 
 const base = process.argv[2]
+if (!base) {
+  console.error("Usage: node scripts/share-images.mjs <address of the served site>")
+  process.exit(1)
+}
 const pages = {
   accueil: "/", agenda: "/agenda/", plantes: "/plantes/", maison: "/maison/", courses: "/courses/",
   equipements: "/equipements/", cuisine: "/cuisine/", infos: "/infos/", adresses: "/adresses/",
