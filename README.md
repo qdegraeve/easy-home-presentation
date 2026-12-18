@@ -31,15 +31,21 @@ npm test          # les tests du Worker
 
 ## La liste d'attente
 
-Le formulaire envoie l'adresse au Worker (`worker/index.js`), qui la confie au double opt-in de Brevo : Brevo envoie
-l'e-mail de confirmation, et l'adresse n'entre dans la liste qu'une fois confirmée. À régler une fois dans Brevo :
+Le formulaire envoie l'adresse au Worker (`worker/index.js`), qui l'ajoute à une liste de contacts Brevo. Rien ne
+lui est envoyé avant l'ouverture : pas d'e-mail de confirmation, pour que personne ne puisse se servir du formulaire
+pour écrire à quelqu'un d'autre, ni épuiser le quota Brevo que l'app partage (300 e-mails par jour). Le Worker limite
+les essais par connexion et par adresse. À régler une fois :
 
-1. Une liste de contacts « Liste d'attente » : son numéro va dans `BREVO_LIST_ID` (`wrangler.jsonc`).
-2. Un modèle d'e-mail de confirmation (double opt-in), avec le lien de confirmation : son numéro va dans
-   `BREVO_DOI_TEMPLATE_ID`.
-3. Une clé d'API, en secret du Worker dans Cloudflare : `BREVO_API_KEY`. En local, dans `.dev.vars` (ignoré par git).
+1. Dans Brevo, une liste de contacts « Liste d'attente » : son numéro va dans `BREVO_LIST_ID` (`wrangler.jsonc`).
+2. Une clé d'API Brevo propre au site, distincte de celle du relais SMTP de l'app, en secret du Worker dans
+   Cloudflare : `BREVO_API_KEY`. En local, dans `.dev.vars` (ignoré par git).
+3. Dans Cloudflare, ne rien activer qui dépose un cookie (Bot Fight Mode, par exemple) : la page de confidentialité
+   promet qu'il n'y en a pas.
 
-Sans ces réglages, le formulaire répond que l'inscription n'a pas marché.
+Sans ces réglages, le formulaire répond que l'inscription n'a pas marché, et le journal du Worker le dit.
+
+Le jour de l'ouverture : un seul e-mail à la liste, puis la liste est supprimée, comme le promet la page de
+confidentialité.
 
 ## Mise en ligne
 

@@ -1,8 +1,8 @@
 ---
 import Drawing from "./Drawing.astro"
 
-// The waiting list: the form posts to the site's Worker (worker/index.js), which hands the address to Brevo's double
-// opt-in. With JavaScript it is sent in place (waitlist.js); without, the Worker answers with a page.
+// The waiting list: the form posts to the site's Worker (worker/index.js), which adds the address to a Brevo list.
+// With JavaScript it is sent in place (waitlist.js); without, the Worker answers with a page.
 ---
 <section class="poster end" data-ink="pink" id="inscription" aria-labelledby="fin-titre">
   <Drawing name="house" />
@@ -18,13 +18,10 @@ import Drawing from "./Drawing.astro"
       <input type="checkbox" name="consent" required />
       J’accepte de recevoir un e-mail le jour de l’ouverture, et rien d’autre.
     </label>
-    <p class="trap" aria-hidden="true">
-      <label>Laisse ce champ vide <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    <p class="trap" inert>
+      <label>Laisse ce champ vide <input type="text" name="leave_empty" tabindex="-1" autocomplete="off" /></label>
     </p>
     <p class="status" role="status"></p>
-    <small>
-      Un premier e-mail te demande de confirmer ton adresse. <a href="/confidentialite/">Ce qu’on fait de ton
-      adresse</a>.
-    </small>
+    <small><a href="/confidentialite/">Ce qu’on fait de ton adresse</a></small>
   </form>
 </section>

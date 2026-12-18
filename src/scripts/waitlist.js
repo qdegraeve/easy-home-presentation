@@ -1,8 +1,7 @@
 // The waiting list form, sent in place: the page stays, and says how it went (worker/index.js). Without this script
 // the form still works: the Worker answers with a page.
 const MESSAGES = {
-  sent: "C’est noté. Ouvre l’e-mail qu’on vient de t’envoyer et confirme ton adresse : sans ça, on ne pourra pas te " +
-    "prévenir.",
+  sent: "C’est noté : on t’écrit le jour de l’ouverture, et c’est tout.",
   invalid: "Vérifie ton adresse, et coche la case pour qu’on puisse te prévenir.",
   busy: "Beaucoup d’essais d’un coup : réessaie dans une minute.",
   failed: "L’inscription n’a pas marché. Réessaie un peu plus tard."
@@ -11,9 +10,14 @@ const MESSAGES = {
 document.querySelectorAll("form[data-waitlist]").forEach((form) => {
   const status = form.querySelector(".status")
   const button = form.querySelector("button")
+  let sending = false
   form.addEventListener("submit", async (event) => {
     event.preventDefault()
-    button.disabled = true
+    if (sending) return
+
+    // aria-disabled rather than disabled: the button keeps the focus of who pressed it.
+    sending = true
+    button.setAttribute("aria-disabled", "true")
     status.textContent = ""
     let result = "failed"
     try {
@@ -27,7 +31,8 @@ document.querySelectorAll("form[data-waitlist]").forEach((form) => {
       // The network, or no Worker behind the page (a plain static preview): it failed.
     }
     status.textContent = MESSAGES[result] ?? MESSAGES.failed
-    button.disabled = false
+    button.removeAttribute("aria-disabled")
+    sending = false
     if (result === "sent") form.reset()
   })
 })
