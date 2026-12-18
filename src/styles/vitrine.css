@@ -671,6 +671,8 @@ main { overflow-x: clip; }
   color: var(--paper); font-size: 11px; font-weight: 800; }
 .screen .box { flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px;
   border: 2px solid var(--ink); }
+.screen .radio { flex: none; width: 18px; height: 18px; border: 2px solid var(--ink); border-radius: 99px; }
+.screen .radio.on { box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 9px var(--ink); }
 .screen .box i { font-style: normal; font-weight: 800; font-size: 14px; line-height: 1; }
 .screen .task { display: flex; align-items: center; gap: 8px; padding: 8px 0; font-weight: 700;
   border-top: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent); }

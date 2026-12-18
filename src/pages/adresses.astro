@@ -32,17 +32,19 @@ const description = "Le médecin, le plombier, la pizzeria du coin : le numéro,
       <div class="card">
         <div class="field"><small>Retrouver l’adresse</small><span class="typed">pizzeria du port</span></div>
       </div>
-      <div class="out-4">
-        <div class="in-2">
-          <p class="suggest press-3"><b>Pizzeria du Port</b><small>12 quai des Pêcheurs</small></p>
+      <div class="panels">
+        <div class="out-4">
+          <div class="in-2">
+            <p class="suggest press-3"><b>Pizzeria du Port</b><small>12 quai des Pêcheurs</small></p>
+          </div>
         </div>
-      </div>
-      <div class="card">
-        <div class="field in-4"><small>Nom</small>Pizzeria du Port</div>
-        <div class="field in-4"><small>Catégorie</small>Restos</div>
-        <div class="field in-5"><small>Téléphone</small>01 23 45 67 89</div>
-        <div class="field in-5"><small>Adresse</small>12 quai des Pêcheurs</div>
-        <div class="field in-6"><small>Lien</small>pizzeria-du-port.example</div>
+        <div class="card">
+          <div class="field in-4"><small>Nom</small>Pizzeria du Port</div>
+          <div class="field in-4"><small>Catégorie</small>Restos</div>
+          <div class="field in-5"><small>Téléphone</small>01 23 45 67 89</div>
+          <div class="field in-5"><small>Adresse</small>12 quai des Pêcheurs</div>
+          <div class="field in-6"><small>Lien</small>pizzeria-du-port.example</div>
+        </div>
       </div>
       <div class="actions"><span class="chip press-7">Ajouter l’adresse</span></div>
       <p class="toast in-8">Adresse «&nbsp;Pizzeria du Port&nbsp;» ajoutée.</p>
@@ -52,27 +54,28 @@ const description = "Le médecin, le plombier, la pizzeria du coin : le numéro,
   <div class="journey-band" style="--band: #ff8a3d">
     <Journey id="j2" step="2. Appeler" title="Le bon numéro, tout de suite." screen="j-contacts" flip>
       <p>
-        Tes favoris en tête, puis une recherche&nbsp;: «&nbsp;médecin&nbsp;», «&nbsp;pizza&nbsp;»,
-        «&nbsp;plombier&nbsp;». Chaque adresse a ses gestes&nbsp;: «&nbsp;Appeler&nbsp;», «&nbsp;Y aller&nbsp;» (le plan
+        Tes favoris en tête, puis une recherche dans les noms, les catégories et les notes&nbsp;: «&nbsp;plomb&nbsp;»,
+        «&nbsp;pizza&nbsp;». Chaque adresse a ses gestes&nbsp;: «&nbsp;Appeler&nbsp;», «&nbsp;Y aller&nbsp;» (le plan
         s’ouvre sur ton téléphone), «&nbsp;Menu&nbsp;» ou «&nbsp;Site&nbsp;».
       </p>
       <ol role="list">
-        <li>Cherche «&nbsp;plombier&nbsp;».</li>
+        <li>Cherche «&nbsp;plomb&nbsp;».</li>
         <li>Touche «&nbsp;Appeler&nbsp;».</li>
         <li>Note ce qui est bon à savoir, pour la prochaine fois.</li>
       </ol>
       <Fragment slot="screen">
         <div class="bar">Adresses</div>
-        <div class="search"><span class="typed">plombier</span></div>
+        <div class="search"><span class="typed">plomb</span></div>
         <div class="panels">
           <div class="card out-3">
             <h4>Favoris</h4>
-            <p class="contact"><b>Dr Martin</b><small>Santé</small></p>
-            <p class="contact"><b>Pizzeria du Port</b><small>Restos</small></p>
+            <p class="contact"><b>Dr Martin, médecin</b></p>
+            <p class="contact"><b>Pizzeria du Port</b></p>
           </div>
           <div class="card in-3">
-            <p class="contact"><b>Plomberie Léger</b><small>Dépannage</small></p>
-            <p class="note">À savoir&nbsp;: demander Marc, il connaît la maison.</p>
+                        <h4>Dépannage</h4>
+            <p class="contact"><b>Plomberie Léger</b></p>
+            <p class="note">Demander Marc, il connaît la maison.</p>
             <p class="gestures">
               <span class="chip small press-5">Appeler</span><span class="chip small">Y aller</span>
             </p>

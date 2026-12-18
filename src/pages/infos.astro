@@ -7,7 +7,7 @@ import SheetHero from "../components/SheetHero.astro"
 // Every sentence and every screen follows the app (the practical infos, config/catalogue.yml, HouseholdInfoPolicy,
 // ADR 0023): read them again against the code before changing them.
 const description = "Le Wi-Fi, le code du portail, la boîte à clés : les infos pratiques du foyer, chiffrées dans la " +
-  "base et masquées tant que tu ne les affiches pas."
+  "base, les sensibles masquées jusqu’à « Afficher »."
 ---
 <Base title="Infos : le Wi-Fi et les codes de la maison, à l’abri | Easy Home" description={description}>
   <SheetHero section="infos">
@@ -38,6 +38,7 @@ const description = "Le Wi-Fi, le code du portail, la boîte à clés : les info
             <span>Autre</span>
           </span>
         </div>
+        <div class="field in-3"><small>Titre</small>Wi-Fi</div>
         <div class="field in-3"><small>Réseau</small>Maison-5G</div>
         <div class="field in-4"><small>Mot de passe</small>tortue-bleue-42</div>
         <div class="field check in-5"><span class="box"><i class="tick-6">✓</i></span>Sensible</div>
@@ -107,7 +108,7 @@ const description = "Le Wi-Fi, le code du portail, la boîte à clés : les info
     </details>
     <details>
       <summary>Un invité les voit&nbsp;?</summary>
-      <div><p>Non, aucune, même si tu lui ouvres tout le reste.</p></div>
+      <div><p>Pas pour l’instant&nbsp;: aucune, même si tu lui ouvres tout le reste.</p></div>
     </details>
     <details>
       <summary>Un code peut-il partir dans une notification&nbsp;?</summary>
