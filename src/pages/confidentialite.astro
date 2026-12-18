@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro"
+
+// Says what the site and its waiting list do with personal data (worker/index.js, ADR 0034). The owner reads it again
+// before the launch; the yellow notes are theirs to fill in or check.
+---
+<Base
+  title="Confidentialité : Easy Home"
+  description="Ce que le site fait de ton adresse e-mail, et rien d’autre."
+  signup={false}
+>
+  <article class="band wrap legal" aria-labelledby="titre">
+    <h1 id="titre">Confidentialité.</h1>
+    <p class="lead">
+      Le site ne dépose aucun cookie et ne mesure pas son audience. La seule chose qu’il garde, c’est ton adresse
+      e-mail, si tu la laisses pour être prévenu de l’ouverture.
+    </p>
+
+    <h2>Qui en est responsable</h2>
+    <p>L’éditeur du site&nbsp;: voir les <a href="/mentions-legales/">mentions légales</a>.</p>
+
+    <h2>Ce qu’on garde</h2>
+    <p>
+      Ton adresse e-mail, sur la liste d’attente, avec la date à laquelle tu l’as laissée. Rien d’autre&nbsp;: ni nom,
+      ni téléphone.
+    </p>
+
+    <h2>Pourquoi</h2>
+    <p>
+      Pour t’envoyer un seul e-mail, le jour de l’ouverture d’Easy Home. C’est ton accord, donné en cochant la case,
+      qui le permet, et tu peux le retirer à tout moment.
+    </p>
+
+    <h2>Qui la voit</h2>
+    <p>
+      <strong>Brevo</strong>, une société française, garde la liste et enverra l’e-mail d’ouverture&nbsp;; il en garde
+      la trace d’envoi. Les données sont hébergées dans l’Union européenne.
+    </p>
+    <p>
+      <strong>Cloudflare</strong>, une société américaine, héberge le site. Quand tu t’inscris, ton adresse e-mail
+      passe par ses serveurs pour être transmise à Brevo, sans y être gardée. Il voit aussi l’adresse IP de ta
+      connexion, comme tout hébergeur&nbsp;; le site s’en sert seulement pour limiter le nombre d’essais d’inscription,
+      sur une minute. Ce passage hors de l’Union européenne est encadré par
+      <span class="todo">garanties du contrat Cloudflare à vérifier</span>.
+    </p>
+    <p>Personne d’autre. Ton adresse n’est ni vendue, ni prêtée.</p>
+
+    <h2>Combien de temps</h2>
+    <p>Jusqu’à l’e-mail d’ouverture. La liste est supprimée ensuite.</p>
+
+    <h2>Tes droits</h2>
+    <p>
+      Tu peux voir ton adresse, la corriger, la faire effacer ou en demander une copie, t’opposer à son usage ou le
+      faire limiter, et retirer ton accord&nbsp;: il suffit d’écrire à
+      <span class="todo">adresse de contact à compléter</span>. Si la réponse ne te convient pas, tu peux t’adresser
+      à la CNIL.
+    </p>
+
+    <p class="updated">Mise à jour&nbsp;: <span class="todo">date de mise en ligne</span></p>
+  </article>
+</Base>

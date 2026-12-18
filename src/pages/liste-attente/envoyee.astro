@@ -1,0 +1,10 @@
+---
+import Base from "../../layouts/Base.astro"
+import Notice from "../../components/Notice.astro"
+---
+<Base title="C’est noté : Easy Home" description="Tu seras prévenu le jour de l’ouverture." signup={false}>
+  <Notice ink="green" drawing="house">
+    <Fragment slot="title">C’est noté.</Fragment>
+    On t’écrit le jour de l’ouverture, et c’est tout.
+  </Notice>
+</Base>

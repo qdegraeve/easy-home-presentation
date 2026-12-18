@@ -1,23 +1,27 @@
 ---
 import Drawing from "./Drawing.astro"
 
-// The waiting list is wired up in its own PR (Brevo). Until then the form is visibly closed: nobody should think
-// they signed up.
+// The waiting list: the form posts to the site's Worker (worker/index.js), which adds the address to a Brevo list.
+// With JavaScript it is sent in place (waitlist.js); without, the Worker answers with a page.
 ---
 <section class="poster end" data-ink="pink" id="inscription" aria-labelledby="fin-titre">
   <Drawing name="house" />
   <div>
     <h2 id="fin-titre">Vide-toi la&nbsp;tête.</h2>
-    <p>Easy Home ouvre bientôt. Tu pourras laisser ton adresse ici, on te préviendra le jour J, et c’est tout.</p>
+    <p>Easy Home ouvre bientôt. Laisse ton adresse, on te prévient le jour J, et c’est tout.</p>
   </div>
-  <form>
+  <form method="post" action="/api/liste-attente" data-waitlist>
     <label for="email">Ton adresse e-mail</label>
-    <input id="email" type="email" name="email" autocomplete="email" placeholder="toi@example.com" disabled />
-    <button class="btn" type="submit" disabled>Être prévenu</button>
+    <input id="email" type="email" name="email" autocomplete="email" placeholder="toi@example.com" required />
+    <button class="btn" type="submit">Être prévenu</button>
     <label class="consent">
-      <input type="checkbox" name="consent" disabled />
+      <input type="checkbox" name="consent" required />
       J’accepte de recevoir un e-mail le jour de l’ouverture, et rien d’autre.
     </label>
-    <small>La liste d’attente n’est pas encore ouverte.</small>
+    <p class="trap" inert>
+      <label>Laisse ce champ vide <input type="text" name="leave_empty" tabindex="-1" autocomplete="off" /></label>
+    </p>
+    <p class="status" role="status"></p>
+    <small><a href="/confidentialite/">Ce qu’on fait de ton adresse</a></small>
   </form>
 </section>

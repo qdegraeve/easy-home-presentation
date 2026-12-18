@@ -1,7 +1,12 @@
 ---
 import { sections } from "../data/sections"
 
-// The menu lists the section pages that exist (src/data/sections.ts).
+// The menu lists the section pages that exist (src/data/sections.ts). "Être prévenu" goes to the waiting list at the
+// bottom of the page, or of the wall when the page has none.
+interface Props {
+  signup: boolean
+}
+
 const pages = sections.filter((section) => section.page)
 const current = (path: string) => (Astro.url.pathname === path ? "page" : undefined)
 ---
@@ -41,6 +46,6 @@ const current = (path: string) => (Astro.url.pathname === path ? "page" : undefi
         <li><a href="/#questions">Questions</a></li>
       </ul>
     </details>
-    <a class="btn" href="#inscription">Être prévenu</a>
+    <a class="btn" href={Astro.props.signup ? "#inscription" : "/#inscription"}>Être prévenu</a>
   </nav>
 </header>

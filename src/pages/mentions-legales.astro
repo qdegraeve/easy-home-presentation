@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro"
+
+// The legal notice of the site. The owner fills in the yellow notes before the launch.
+---
+<Base title="Mentions légales : Easy Home" description="Qui publie ce site, et qui l’héberge." signup={false}>
+  <article class="band wrap legal" aria-labelledby="titre">
+    <h1 id="titre">Mentions légales.</h1>
+
+    <h2>Qui publie ce site</h2>
+    <p><span class="todo">Nom, adresse et adresse e-mail de l’éditeur, directeur de la publication</span></p>
+
+    <h2>Qui l’héberge</h2>
+    <p>
+      Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.
+      <span class="todo">Téléphone de l’hébergeur à compléter</span>
+    </p>
+
+    <h2>Les textes et les dessins</h2>
+    <p>Les textes et les dessins du site appartiennent à son éditeur. La police Bricolage Grotesque est publiée sous
+      licence SIL Open Font License.</p>
+
+    <h2>Tes données</h2>
+    <p>Ce que le site fait de ton adresse e-mail&nbsp;: <a href="/confidentialite/">confidentialité</a>.</p>
+  </article>
+</Base>

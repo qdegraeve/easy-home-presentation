@@ -26,8 +26,8 @@ affiches) font foi. Les lire avant de changer la structure ou le ton du site.
 
 ## Vérifier un changement
 
-1. `npm run build` sans erreur.
-2. Regarder les pages construites (`npm run preview`) à 1440, 1280 et 390 px de large, avec et sans
+1. `npm test` et `npm run build` sans erreur.
+2. Regarder les pages servies par le Worker (`npm run preview`) à 1440, 1280 et 390 px de large, avec et sans
    `prefers-reduced-motion`. Faire défiler la boîte de bout en bout.
 3. Le minifieur CSS est esbuild : Lightning CSS fusionne `animation-timeline` dans le raccourci `animation`, ce que
    les navigateurs refusent (`astro.config.mjs`).

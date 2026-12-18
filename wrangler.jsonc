@@ -1,9 +1,35 @@
-// Cloudflare Workers Builds runs `npm run build`, then `npx wrangler deploy` with this file.
+// Cloudflare Workers Builds runs `npm run build`, then `npx wrangler deploy` with this file. The Worker serves the
+// built pages and takes the waiting list form (worker/index.js). Secrets, set in Cloudflare and never here:
+// BREVO_API_KEY. Locally: `.dev.vars` (ignored by git).
 {
   "name": "easy-home-presentation",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // The number of the Brevo contact list of the waiting list.
+  "vars": {
+    "BREVO_LIST_ID": ""
+  },
+  // Five tries a minute per connection, two per e-mail address, per Cloudflare location.
+  "ratelimits": [
+    {
+      "name": "WAITLIST_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 5, "period": 60 }
+    },
+    {
+      "name": "WAITLIST_ADDRESS_LIMITER",
+      "namespace_id": "1002",
+      "simple": { "limit": 2, "period": 60 }
+    }
+  ],
+  // Logs keep Brevo's status code when it fails, never an address (worker/index.js).
+  "observability": {
+    "enabled": true
   }
 }

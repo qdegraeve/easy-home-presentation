@@ -6,9 +6,11 @@ import Signup from "../components/Signup.astro"
 interface Props {
   title: string
   description: string
+  // The waiting list at the bottom of the page: not on the pages that answer it, nor on the legal ones.
+  signup?: boolean
 }
 
-const { title, description } = Astro.props
+const { title, description, signup = true } = Astro.props
 ---
 <!doctype html>
 <html lang="fr">
@@ -47,16 +49,19 @@ const { title, description } = Astro.props
     </script>
   </head>
   <body>
-    <Header />
+    <Header signup={signup} />
     <main>
       <slot />
-      <Signup />
+      {signup && <Signup />}
     </main>
     <footer class="wrap foot">
       <span>Easy Home</span>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/mentions-legales/">Mentions légales</a>
     </footer>
     <script>
       import "../scripts/motion.js"
+      import "../scripts/waitlist.js"
     </script>
   </body>
 </html>
